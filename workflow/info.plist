@@ -279,22 +279,26 @@ if (( ${#remotes} &gt; 0 )); then
   # background and cache it, so the list never waits for ssh. Alfred reruns the list to show the icon.
   cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"; mkdir -p "$cache_dir"
   icons='{}'; rerun=0
+  os_lookup='rex -S "$1" --timeout 10s api call server.status "{}" 2&gt;/dev/null | jq -r "
+      [(.listeners // [])[] | select(.primary)][0] // empty
+      | if .transport == \"named_pipe\" then \"windows\"
+        elif ((.addresses // [])[0] // .endpoint) | test(\"/Library/Application(%20| )Support/\") then \"macos\"
+        elif .transport == \"unix\" then \"linux\" else empty end" &gt; "$2.tmp"
+    [[ -s "$2.tmp" ]] &amp;&amp; mv "$2.tmp" "$2" || rm -f "$2.tmp"'
   for h in "${remotes[@]}"; do
     os_file="$cache_dir/os-${h//\//_}"; tried="$os_file.tried"
     if [[ -s "$os_file" ]]; then
       icons="$(jq -c --arg h "$h" --arg i "os-$(&lt;"$os_file")" '. + {($h): $i}' &lt;&lt;&lt; "$icons")"
       continue
     fi
-    if [[ ! -f "$tried" ]] || (( $(date +%s) - $(stat -f %m "$tried") &gt; 30 )); then
+    if [[ ! -f "$tried" ]] || (( $(date +%s) - $(stat -f %m "$tried") &gt; 10 )); then
       touch "$tried"
-      ( rex -S "$h" --timeout 4s api call server.status '{}' 2&gt;/dev/null | jq -r '
-          [(.listeners // [])[] | select(.primary)][0] // empty
-          | if .transport == "named_pipe" then "windows"
-            elif ((.addresses // [])[0] // .endpoint) | test("/Library/Application(%20| )Support/") then "macos"
-            elif .transport == "unix" then "linux" else empty end' &gt; "$os_file.tmp"
-        [[ -s "$os_file.tmp" ]] &amp;&amp; mv "$os_file.tmp" "$os_file" || rm -f "$os_file.tmp" ) &gt;/dev/null 2&gt;&amp;1 &amp;!
+      # setsid: the lookup gets its own process session, so it lives on when Alfred closes.
+      # The first ssh connection can be slow, so allow 10 s.
+      /usr/bin/perl -MPOSIX -e 'setsid; exec @ARGV' /bin/zsh --no-rcs -c "$os_lookup" zsh "$h" "$os_file" \
+        &lt;/dev/null &gt;/dev/null 2&gt;&amp;1 &amp;!
     fi
-    (( $(date +%s) - $(stat -f %m "$tried") &lt; 6 )) &amp;&amp; rerun=1
+    (( $(date +%s) - $(stat -f %m "$tried") &lt; 12 )) &amp;&amp; rerun=1
   done
   # Empty arg: the next step reads the host from variables, and its search field must start empty.
   print -l -- local "${remotes[@]}" | jq -R . | jq -s --arg sub "Sessions on" \
@@ -956,22 +960,26 @@ if (( ${#remotes} &gt; 0 )); then
   # background and cache it, so the list never waits for ssh. Alfred reruns the list to show the icon.
   cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"; mkdir -p "$cache_dir"
   icons='{}'; rerun=0
+  os_lookup='rex -S "$1" --timeout 10s api call server.status "{}" 2&gt;/dev/null | jq -r "
+      [(.listeners // [])[] | select(.primary)][0] // empty
+      | if .transport == \"named_pipe\" then \"windows\"
+        elif ((.addresses // [])[0] // .endpoint) | test(\"/Library/Application(%20| )Support/\") then \"macos\"
+        elif .transport == \"unix\" then \"linux\" else empty end" &gt; "$2.tmp"
+    [[ -s "$2.tmp" ]] &amp;&amp; mv "$2.tmp" "$2" || rm -f "$2.tmp"'
   for h in "${remotes[@]}"; do
     os_file="$cache_dir/os-${h//\//_}"; tried="$os_file.tried"
     if [[ -s "$os_file" ]]; then
       icons="$(jq -c --arg h "$h" --arg i "os-$(&lt;"$os_file")" '. + {($h): $i}' &lt;&lt;&lt; "$icons")"
       continue
     fi
-    if [[ ! -f "$tried" ]] || (( $(date +%s) - $(stat -f %m "$tried") &gt; 30 )); then
+    if [[ ! -f "$tried" ]] || (( $(date +%s) - $(stat -f %m "$tried") &gt; 10 )); then
       touch "$tried"
-      ( rex -S "$h" --timeout 4s api call server.status '{}' 2&gt;/dev/null | jq -r '
-          [(.listeners // [])[] | select(.primary)][0] // empty
-          | if .transport == "named_pipe" then "windows"
-            elif ((.addresses // [])[0] // .endpoint) | test("/Library/Application(%20| )Support/") then "macos"
-            elif .transport == "unix" then "linux" else empty end' &gt; "$os_file.tmp"
-        [[ -s "$os_file.tmp" ]] &amp;&amp; mv "$os_file.tmp" "$os_file" || rm -f "$os_file.tmp" ) &gt;/dev/null 2&gt;&amp;1 &amp;!
+      # setsid: the lookup gets its own process session, so it lives on when Alfred closes.
+      # The first ssh connection can be slow, so allow 10 s.
+      /usr/bin/perl -MPOSIX -e 'setsid; exec @ARGV' /bin/zsh --no-rcs -c "$os_lookup" zsh "$h" "$os_file" \
+        &lt;/dev/null &gt;/dev/null 2&gt;&amp;1 &amp;!
     fi
-    (( $(date +%s) - $(stat -f %m "$tried") &lt; 6 )) &amp;&amp; rerun=1
+    (( $(date +%s) - $(stat -f %m "$tried") &lt; 12 )) &amp;&amp; rerun=1
   done
   # Empty arg: the next step reads the host from variables, and its search field must start empty.
   print -l -- local "${remotes[@]}" | jq -R . | jq -s --arg sub "New session on" \
