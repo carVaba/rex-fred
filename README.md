@@ -19,6 +19,8 @@
   <img src="docs/demo.gif" width="680" alt="Rex Fred demo">
 </p>
 
+> Using Raycast instead? The same features are in [Rex Sessions](https://github.com/carVaba/rex-raycast), the Raycast extension.
+
 ## Features
 
 - Find any Rex session as you type, with its tab count.
