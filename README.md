@@ -34,6 +34,8 @@
 
 **You need:** [Alfred](https://www.alfredapp.com) 6 with the Powerpack, and the Rex app.
 
+**Setup:** in the Rex app, turn on **Remote Control**. Rex Fred uses it to bring a session to the front.
+
 ## How to use
 
 ### `rxl`: your sessions
@@ -89,6 +91,10 @@ Alfred Preferences → Workflows → Rex Fred → **Configure Workflow…**
 
 Bug reports, ideas, and pull requests are welcome.
 Fork the repo, make your change on a branch, and open a pull request to `main`.
+
+## How it was made
+
+Rex Fred was made by carVaba with the help of [Claude Code](https://claude.com/claude-code), an AI tool by Anthropic.
 
 ## License
 

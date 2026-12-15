@@ -10,6 +10,7 @@ An Alfred 6 workflow that opens and manages Rex sessions on this Mac and on remo
 | `workflow/info.plist` | Generated. Do not edit it by hand |
 | `workflow/icon.png` | The workflow icon (512 px, transparent corners) |
 | `workflow/icons/*.png` | Row icons at 128 px: SF Symbols, and `os-*.png` logos from `scripts/logos/` |
+| `workflow/images/*.png` | Screenshots for the readme in Alfred. Take them with `screencapture -l WINDOW_ID` and cut the Google row |
 | `scripts/logos/*.svg` | Linux and Windows logos from Simple Icons (CC0) |
 | `scripts/render-icons.swift` | Renders `workflow/icons/` again |
 | `scripts/package.sh` | Builds the release file. Set `VERSION` in `build.py` first |
@@ -25,7 +26,7 @@ scripts/package.sh                                # build dist/Rex-Fred.alfredwo
 
 The live copy that Alfred runs is in
 `~/.config/nvim/Alfred.alfredpreferences/workflows/user.workflow.B470894F-44D4-4D3C-A0C2-2EDB6CEB2360/`.
-To install a change, copy `workflow/info.plist`, `workflow/icon.png`, and `workflow/icons/` there.
+To install a change, copy `workflow/info.plist`, `workflow/icon.png`, `workflow/icons/`, and `workflow/images/` there.
 Alfred reloads the workflow by itself.
 
 ## How the workflow works
@@ -54,6 +55,8 @@ Alfred reloads the workflow by itself.
 - Look and feel follows macOS: Title Case titles that start with a verb, short subtitles without a final period,
   one SF Symbol per row type in neutral gray, red only for destructive actions.
   Key hints go in the mod subtitles, not in the main subtitle.
+- The readme in `build.py` follows the Alfred Gallery Style Guide (https://alfred.app/submit/styleguide/):
+  `## Setup`, then `## Usage` with "via the `KEYWORD` keyword", a screenshot, and `<kbd>` key lists.
 - Scripts run with `/bin/zsh --no-rcs` and Alfred's minimal environment. Set `PATH` in the script. Rex is in
   `~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS`.
 
