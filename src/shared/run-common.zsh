@@ -19,5 +19,8 @@ show_session() {
     sleep 0.3
   done
   [[ -z "$client_id" ]] && { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
-  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2>&1)" || { notify "Cannot open the session: $out"; exit 1; }
+  # The app keeps its own active tab, so a tab row passes window_id to session.select.
+  local tab=()
+  [[ -n "${window_id:-}" ]] && tab=(window_id="$window_id")
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" "${tab[@]}" 2>&1)" || { notify "Cannot open the session: $out"; exit 1; }
 }

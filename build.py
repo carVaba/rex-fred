@@ -93,9 +93,9 @@ def step_is(value, x, y):
 
 
 kw_list = add('input.scriptfilter', script_filter('Open Rex Session', 'Sessions on your hosts', 'Collecting sessions…',
-                                                  LIST_ENTRY, True, '{var:list_keyword}'), 40, 150, 3)
+                                                  LIST_ENTRY, False, '{var:list_keyword}'), 40, 150, 3)
 list_step, list_step_session = step_is('session', 240, 180)
-sessions = add('input.scriptfilter', script_filter('Choose a Session', 'Sessions on the host', 'Collecting sessions…', SESSIONS, True), 420, 300, 3)
+sessions = add('input.scriptfilter', script_filter('Choose a Session', 'Sessions on the host', 'Collecting sessions…', SESSIONS, False), 420, 300, 3)
 open_run = add('action.script', run_script(OPEN), 640, 60, 2)
 rename_in = add('input.scriptfilter', script_filter('Rename the Session', 'Type the new name', 'Loading…', RENAME_INPUT, False), 640, 180, 3)
 rename_run = add('action.script', run_script(RENAME), 840, 180, 2)

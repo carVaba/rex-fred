@@ -37,7 +37,7 @@ if (( ${#remotes} > 0 )); then
        variables: {host: $key, host_name: $name, step: "host"},
        mods: {cmd: {valid: false}, alt: {valid: false}, ctrl: {valid: false}}};
     {items: [.[] | if . == "local" then item("local"; "This Mac"; "this-mac") else item(.; .; $icons[.] // "remote-host") end]}
-    + (if $rerun == 1 then {rerun: 0.5} else {} end)'
+    + (if $rerun == 1 then {rerun: 0.5} else {} end)' | jq --arg q "{{query}}" '{{filter.jq}}'
   exit 0
 fi
 host=local

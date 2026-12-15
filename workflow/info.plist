@@ -244,7 +244,7 @@
 			<key>config</key>
 			<dict>
 				<key>alfredfiltersresults</key>
-				<true/>
+				<false/>
 				<key>alfredfiltersresultsmatchmode</key>
 				<integer>2</integer>
 				<key>argumenttreatemptyqueryasnil</key>
@@ -309,7 +309,11 @@ if (( ${#remotes} &gt; 0 )); then
        variables: {host: $key, host_name: $name, step: "host"},
        mods: {cmd: {valid: false}, alt: {valid: false}, ctrl: {valid: false}}};
     {items: [.[] | if . == "local" then item("local"; "This Mac"; "this-mac") else item(.; .; $icons[.] // "remote-host") end]}
-    + (if $rerun == 1 then {rerun: 0.5} else {} end)'
+    + (if $rerun == 1 then {rerun: 0.5} else {} end)' | jq --arg q "${1:-}" '
+  ($q | ascii_downcase | split(" ") | map(select(. != ""))) as $terms
+  | .items |= (if ($terms | length) == 0 then . else map(select(.valid == false or
+      (((.match // .title) | ascii_downcase) as $m | all($terms[]; . as $t | $m | contains($t))))) end)
+'
   exit 0
 fi
 host=local
@@ -322,75 +326,157 @@ srv=()
 cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"
 cache_file="$cache_dir/sessions-${host:-local}.json"
 
-# Cache per host, so the list opens at once when you come back to it. Remote hosts go over ssh.
-ttl=5; [[ "$host" != local ]] &amp;&amp; ttl=10
-if [[ -f "$cache_file" ]] &amp;&amp; (( $(date +%s) - $(stat -f %m "$cache_file") &lt; ttl )); then
-  cat "$cache_file"; exit 0
-fi
+query="${1:-}"
 
 warn() {
   jq -n --arg t "$1" --arg s "$2" '{items: [{title: $t, subtitle: $s, valid: false, icon: {path: "icons/warning.png"}}]}'
   exit 0
 }
 
-json="$(rex "${srv[@]}" ls --json 2&gt;&amp;1)" || warn "Cannot Reach $host_name" "Check that $host_name is on and Rex runs there"
+# Tab on a session row types "NAME › ". Then this list shows the tabs of that session.
+if [[ "$query" == *" › "* ]]; then
+  session_name="${query%% › *}"
+  json="$(rex "${srv[@]}" ls --json 2&gt;&amp;1)" || warn "Cannot Reach $host_name" "Check that $host_name is on and Rex runs there"
+  sid="$(print -r -- "$json" | jq -r --arg n "$session_name" '[.sessions[] | select((.label // "unnamed") == $n)][0].session_id // empty')"
+  [[ -z "$sid" ]] &amp;&amp; warn "No Session Named \"$session_name\"" "Delete › to go back to the sessions"
+  inspect="$(rex "${srv[@]}" session inspect "$sid" --json 2&gt;/dev/null)"
 
-# In parallel: one inspect call per session for its tabs, then one status call per pane.
-# Programs such as Claude report their status (working, blocked, done) to Rex with OSC 7501.
-work="$(mktemp -d)"; mkdir -p "$work/tabs" "$work/status"
-for sid in $(print -r -- "$json" | jq -r '.sessions[].session_id'); do
-  (
-    inspect="$(rex "${srv[@]}" session inspect "$sid" --json 2&gt;/dev/null)"
-    print -r -- "$inspect" | jq '.windows | length' &gt; "$work/tabs/${sid#session:}"
-    for b in $(print -r -- "$inspect" | jq -r '[.. | objects | .block_id? // empty] | unique | .[]'); do
-      ( rex "${srv[@]}" api call com.superlogical.terminal.program_status \
-          "{\"session_id\":\"$sid\",\"block_id\":\"$b\",\"args\":{}}" 2&gt;/dev/null \
-        | jq -c --arg s "$sid" '.records[]? | {sid: $s, state, kind, app: (.effective_app // .app // "")}' \
-        &gt; "$work/status/${sid#session:}__${b#block:}" ) &amp;
+  # In parallel, per tab: the title and program of its focused pane, and the status of every pane.
+  work="$(mktemp -d)"
+  call() { rex "${srv[@]}" api call "com.superlogical.terminal.$1" "{\"session_id\":\"$sid\",\"block_id\":\"$2\",\"args\":{}}" 2&gt;/dev/null; }
+  i=0
+  for wid in $(print -r -- "$inspect" | jq -r '.windows[].window_id'); do
+    focused="$(print -r -- "$inspect" | jq -r --arg w "$wid" '.windows[] | select(.window_id == $w) | .focused_block_id')"
+    ( call title "$focused" | jq -c --argjson i $i '{i: $i, title: .title}' &gt; "$work/title-$i" ) &amp;
+    ( call process "$focused" | jq -c --argjson i $i '{i: $i, program: (.foreground.argv0 // .foreground.name), cwd: .foreground.cwd}' &gt; "$work/process-$i" ) &amp;
+    for b in $(print -r -- "$inspect" | jq -r --arg w "$wid" '.windows[] | select(.window_id == $w) | [.. | objects | .block_id? // empty] | unique | .[]'); do
+      ( call program_status "$b" | jq -c --argjson i $i '.records[]? | {i: $i, state, kind, app: (.effective_app // .app // "")}' &gt; "$work/status-$i-${b#block:}" ) &amp;
     done
-    wait
-  ) &amp;
-done
-wait
-tabs="$(for f in "$work"/tabs/*(N); do printf '{"%s":%s}\n' "session:${f:t}" "$(&lt;"$f")"; done | jq -s 'add // {}')"
-# Per session: the most urgent status, and how many panes wait for the user.
-states="$(cat "$work"/status/*(N) | jq -s '
-  def rank: {"blocked": 4, "error": 3, "working": 2, "done": 1}[.state] // 0;
-  [.[] | select(rank &gt; 0)] | group_by(.sid)
-  | map({key: .[0].sid, value: {top: (sort_by(-rank) | .[0]), waiting: (map(select(.state == "blocked")) | length)}})
-  | from_entries')"
-rm -rf "$work"
+    (( i++ ))
+  done
+  wait
+  details="$(cat "$work"/*(N) | jq -s '.')"
+  rm -rf "$work"
 
-out="$(print -r -- "$json" | jq --arg h "$host_name" --arg hk "$host" --argjson tabs "$tabs" --argjson states "$states" '
+  print -r -- "$inspect" | jq --arg h "$host_name" --arg hk "$host" --arg sid "$sid" --arg sn "$session_name" \
+    --argjson details "$details" --arg q "${query#* › }" '
+    
   # Friendly names for the AI tools that report a status. Other programs keep the name they report.
   def who: {"claude-code": "Claude", "claude": "Claude", "antigravity": "Antigravity", "agy": "Antigravity",
             "copilot": "Copilot", "gemini": "Gemini", "codex": "Codex", "opencode": "OpenCode"}[.app]
            // (if .app == "" then "A program" else .app end);
   def phrase:
     if .state == "blocked" then "⚠️ " + who + ({"permission": " needs permission", "question": " has a question",
-                                         "auth": " needs a login"}[.kind // ""] // " waits for you")
+                                                "auth": " needs a login"}[.kind // ""] // " waits for you")
     elif .state == "error" then "🔴 " + who + " stopped with an error"
     elif .state == "working" then "🟠 " + who + " is working"
     else "🟢 " + who + " is done" end;
-  [.sessions[] | (.label // "unnamed") as $name | ($tabs[.session_id] // 0) as $n | $states[.session_id] as $st
-   | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session"} as $v
-   | (if $st == null then "" elif $st.waiting &gt; 1 then " · ⚠️ \($st.waiting) programs wait for you"
-      else " · " + ($st.top | phrase) end) as $state | {
-    title: $name, match: $name, arg: .session_id, variables: $v, waiting: (($st.waiting // 0) &gt; 0),
-    subtitle: "\($h) · \($n) \(if $n == 1 then "tab" else "tabs" end)\($state)",
-    icon: {path: "icons/\(if ($st.waiting // 0) &gt; 0 then "session-waiting" else "session" end).png"},
-    mods: {
-      cmd:  {valid: true, arg: "", variables: $v, subtitle: "Rename \"\($name)\"", icon: {path: "icons/rename.png"}},
-      alt:  {valid: true, arg: "", variables: $v, subtitle: "Run a command in \"\($name)\"", icon: {path: "icons/run.png"}},
-      ctrl: {valid: true, arg: "", variables: $v, subtitle: "Close \"\($name)\"", icon: {path: "icons/close.png"}}
-    }}]
-  # Sessions that wait for the user come first. The rest stay in name order.
-  | sort_by([(if .waiting then 0 else 1 end), (.title | ascii_downcase)]) | map(del(.waiting))
-  | {items: (if length == 0
-      then [{title: "No Sessions on \($h)", subtitle: "Use rxn to create one", valid: false, icon: {path: "icons/session.png"}}]
-      else . end)}')"
-mkdir -p "$cache_dir" &amp;&amp; print -r -- "$out" &gt; "$cache_file"
-print -r -- "$out"
+  def rank: {"blocked": 4, "error": 3, "working": 2, "done": 1}[.state] // 0;
+  # The most urgent status of a group of records, as " · PHRASE", and how many of them wait for the user.
+  def summary: [.[] | select(rank &gt; 0)] | (map(select(.state == "blocked")) | length) as $w
+    | {waiting: $w, text: (if length == 0 then "" elif $w &gt; 1 then " · ⚠️ \($w) programs wait for you"
+                           else " · " + (sort_by(-rank) | .[0] | phrase) end)};
+
+    [.windows | to_entries[] | .key as $i | .value as $w
+     | ($details | map(select(.i == $i))) as $d
+     | ($d | map(select(.title != null)) | .[0].title // "") as $title
+     | ($d | map(select(has("program"))) | .[0] // {}) as $p
+     | ($d | map(select(has("state"))) | summary) as $st
+     | ([$w.layers[].blocks[]?] | length) as $panes
+     | (if ($w.label // "" | test("^Window [0-9a-f]{8}$") | not) and ($w.label // "") != "" then $w.label
+        # A shell sets "user@host:folder" as its title. The subtitle has the folder, so show the program instead.
+        elif $title != "" and ($title | test("^[^ ]+@[^ ]+:") | not) then $title
+        elif ($p.program // "") != "" then ($p.program | split("/") | last | ltrimstr("-"))
+        else "Tab \($i + 1)" end) as $name
+     | {session_id: $sid, session_name: $sn, host: $hk, host_name: $h, step: "session", window_id: $w.window_id} as $v
+     | {title: $name, match: $name, arg: $sid, variables: $v,
+        subtitle: "Tab \($i + 1)\(if ($p.cwd // "") != "" then " · " + ($p.cwd | sub("^/(Users|home)/[^/]+"; "~")) else "" end)\(if $panes &gt; 1 then " · \($panes) panes" else "" end)\($st.text)",
+        icon: {path: "icons/\(if $st.waiting &gt; 0 then "session-waiting" else "session" end).png"},
+        mods: {cmd: {valid: false, subtitle: "Open the tab first"}, alt: {valid: false, subtitle: "Open the tab first"},
+               ctrl: {valid: false, subtitle: "Open the tab first"}}}]
+    | {items: .} | 
+  ($q | ascii_downcase | split(" ") | map(select(. != ""))) as $terms
+  | .items |= (if ($terms | length) == 0 then . else map(select(.valid == false or
+      (((.match // .title) | ascii_downcase) as $m | all($terms[]; . as $t | $m | contains($t))))) end)
+'
+  exit 0
+fi
+
+# Cache per host, so the list opens at once when you come back to it. Remote hosts go over ssh.
+session_items() {
+  local ttl=5; [[ "$host" != local ]] &amp;&amp; ttl=10
+  if [[ -f "$cache_file" ]] &amp;&amp; (( $(date +%s) - $(stat -f %m "$cache_file") &lt; ttl )); then
+    cat "$cache_file"; return
+  fi
+
+  json="$(rex "${srv[@]}" ls --json 2&gt;&amp;1)" || warn "Cannot Reach $host_name" "Check that $host_name is on and Rex runs there"
+
+  # In parallel: one inspect call per session for its tabs, then one status call per pane.
+  # Programs such as Claude report their status (working, blocked, done) to Rex with OSC 7501.
+  work="$(mktemp -d)"; mkdir -p "$work/tabs" "$work/status"
+  for sid in $(print -r -- "$json" | jq -r '.sessions[].session_id'); do
+    (
+      inspect="$(rex "${srv[@]}" session inspect "$sid" --json 2&gt;/dev/null)"
+      print -r -- "$inspect" | jq '.windows | length' &gt; "$work/tabs/${sid#session:}"
+      for b in $(print -r -- "$inspect" | jq -r '[.. | objects | .block_id? // empty] | unique | .[]'); do
+        ( rex "${srv[@]}" api call com.superlogical.terminal.program_status \
+            "{\"session_id\":\"$sid\",\"block_id\":\"$b\",\"args\":{}}" 2&gt;/dev/null \
+          | jq -c --arg s "$sid" '.records[]? | {sid: $s, state, kind, app: (.effective_app // .app // "")}' \
+          &gt; "$work/status/${sid#session:}__${b#block:}" ) &amp;
+      done
+      wait
+    ) &amp;
+  done
+  wait
+  tabs="$(for f in "$work"/tabs/*(N); do printf '{"%s":%s}\n' "session:${f:t}" "$(&lt;"$f")"; done | jq -s 'add // {}')"
+  states="$(cat "$work"/status/*(N) | jq -s '.')"
+  rm -rf "$work"
+
+  out="$(print -r -- "$json" | jq --arg h "$host_name" --arg hk "$host" --argjson tabs "$tabs" --argjson states "$states" '
+    
+  # Friendly names for the AI tools that report a status. Other programs keep the name they report.
+  def who: {"claude-code": "Claude", "claude": "Claude", "antigravity": "Antigravity", "agy": "Antigravity",
+            "copilot": "Copilot", "gemini": "Gemini", "codex": "Codex", "opencode": "OpenCode"}[.app]
+           // (if .app == "" then "A program" else .app end);
+  def phrase:
+    if .state == "blocked" then "⚠️ " + who + ({"permission": " needs permission", "question": " has a question",
+                                                "auth": " needs a login"}[.kind // ""] // " waits for you")
+    elif .state == "error" then "🔴 " + who + " stopped with an error"
+    elif .state == "working" then "🟠 " + who + " is working"
+    else "🟢 " + who + " is done" end;
+  def rank: {"blocked": 4, "error": 3, "working": 2, "done": 1}[.state] // 0;
+  # The most urgent status of a group of records, as " · PHRASE", and how many of them wait for the user.
+  def summary: [.[] | select(rank &gt; 0)] | (map(select(.state == "blocked")) | length) as $w
+    | {waiting: $w, text: (if length == 0 then "" elif $w &gt; 1 then " · ⚠️ \($w) programs wait for you"
+                           else " · " + (sort_by(-rank) | .[0] | phrase) end)};
+
+    [.sessions[] | (.label // "unnamed") as $name | ($tabs[.session_id] // 0) as $n
+     | .session_id as $id | ($states | map(select(.sid == $id)) | summary) as $st
+     | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session", window_id: ""} as $v | {
+      title: $name, match: $name, arg: .session_id, variables: $v, waiting: ($st.waiting &gt; 0),
+      # Tab types "NAME › ", which shows the tabs of the session.
+      autocomplete: "\($name) › ",
+      subtitle: "\($h) · \($n) \(if $n == 1 then "tab" else "tabs" end)\($st.text)",
+      icon: {path: "icons/\(if $st.waiting &gt; 0 then "session-waiting" else "session" end).png"},
+      mods: {
+        cmd:  {valid: true, arg: "", variables: $v, subtitle: "Rename \"\($name)\"", icon: {path: "icons/rename.png"}},
+        alt:  {valid: true, arg: "", variables: $v, subtitle: "Run a command in \"\($name)\"", icon: {path: "icons/run.png"}},
+        ctrl: {valid: true, arg: "", variables: $v, subtitle: "Close \"\($name)\"", icon: {path: "icons/close.png"}}
+      }}]
+    # Sessions that wait for the user come first. The rest stay in name order.
+    | sort_by([(if .waiting then 0 else 1 end), (.title | ascii_downcase)]) | map(del(.waiting))
+    | {items: (if length == 0
+        then [{title: "No Sessions on \($h)", subtitle: "Use rxn to create one", valid: false, icon: {path: "icons/session.png"}}]
+        else . end)}')"
+  mkdir -p "$cache_dir" &amp;&amp; print -r -- "$out" &gt; "$cache_file"
+  print -r -- "$out"
+}
+
+session_items | jq --arg q "$query" '
+  ($q | ascii_downcase | split(" ") | map(select(. != ""))) as $terms
+  | .items |= (if ($terms | length) == 0 then . else map(select(.valid == false or
+      (((.match // .title) | ascii_downcase) as $m | all($terms[]; . as $t | $m | contains($t))))) end)
+'
 </string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
@@ -450,7 +536,7 @@ print -r -- "$out"
 			<key>config</key>
 			<dict>
 				<key>alfredfiltersresults</key>
-				<true/>
+				<false/>
 				<key>alfredfiltersresultsmatchmode</key>
 				<integer>2</integer>
 				<key>argumenttreatemptyqueryasnil</key>
@@ -482,75 +568,157 @@ srv=()
 cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"
 cache_file="$cache_dir/sessions-${host:-local}.json"
 
-# Cache per host, so the list opens at once when you come back to it. Remote hosts go over ssh.
-ttl=5; [[ "$host" != local ]] &amp;&amp; ttl=10
-if [[ -f "$cache_file" ]] &amp;&amp; (( $(date +%s) - $(stat -f %m "$cache_file") &lt; ttl )); then
-  cat "$cache_file"; exit 0
-fi
+query="${1:-}"
 
 warn() {
   jq -n --arg t "$1" --arg s "$2" '{items: [{title: $t, subtitle: $s, valid: false, icon: {path: "icons/warning.png"}}]}'
   exit 0
 }
 
-json="$(rex "${srv[@]}" ls --json 2&gt;&amp;1)" || warn "Cannot Reach $host_name" "Check that $host_name is on and Rex runs there"
+# Tab on a session row types "NAME › ". Then this list shows the tabs of that session.
+if [[ "$query" == *" › "* ]]; then
+  session_name="${query%% › *}"
+  json="$(rex "${srv[@]}" ls --json 2&gt;&amp;1)" || warn "Cannot Reach $host_name" "Check that $host_name is on and Rex runs there"
+  sid="$(print -r -- "$json" | jq -r --arg n "$session_name" '[.sessions[] | select((.label // "unnamed") == $n)][0].session_id // empty')"
+  [[ -z "$sid" ]] &amp;&amp; warn "No Session Named \"$session_name\"" "Delete › to go back to the sessions"
+  inspect="$(rex "${srv[@]}" session inspect "$sid" --json 2&gt;/dev/null)"
 
-# In parallel: one inspect call per session for its tabs, then one status call per pane.
-# Programs such as Claude report their status (working, blocked, done) to Rex with OSC 7501.
-work="$(mktemp -d)"; mkdir -p "$work/tabs" "$work/status"
-for sid in $(print -r -- "$json" | jq -r '.sessions[].session_id'); do
-  (
-    inspect="$(rex "${srv[@]}" session inspect "$sid" --json 2&gt;/dev/null)"
-    print -r -- "$inspect" | jq '.windows | length' &gt; "$work/tabs/${sid#session:}"
-    for b in $(print -r -- "$inspect" | jq -r '[.. | objects | .block_id? // empty] | unique | .[]'); do
-      ( rex "${srv[@]}" api call com.superlogical.terminal.program_status \
-          "{\"session_id\":\"$sid\",\"block_id\":\"$b\",\"args\":{}}" 2&gt;/dev/null \
-        | jq -c --arg s "$sid" '.records[]? | {sid: $s, state, kind, app: (.effective_app // .app // "")}' \
-        &gt; "$work/status/${sid#session:}__${b#block:}" ) &amp;
+  # In parallel, per tab: the title and program of its focused pane, and the status of every pane.
+  work="$(mktemp -d)"
+  call() { rex "${srv[@]}" api call "com.superlogical.terminal.$1" "{\"session_id\":\"$sid\",\"block_id\":\"$2\",\"args\":{}}" 2&gt;/dev/null; }
+  i=0
+  for wid in $(print -r -- "$inspect" | jq -r '.windows[].window_id'); do
+    focused="$(print -r -- "$inspect" | jq -r --arg w "$wid" '.windows[] | select(.window_id == $w) | .focused_block_id')"
+    ( call title "$focused" | jq -c --argjson i $i '{i: $i, title: .title}' &gt; "$work/title-$i" ) &amp;
+    ( call process "$focused" | jq -c --argjson i $i '{i: $i, program: (.foreground.argv0 // .foreground.name), cwd: .foreground.cwd}' &gt; "$work/process-$i" ) &amp;
+    for b in $(print -r -- "$inspect" | jq -r --arg w "$wid" '.windows[] | select(.window_id == $w) | [.. | objects | .block_id? // empty] | unique | .[]'); do
+      ( call program_status "$b" | jq -c --argjson i $i '.records[]? | {i: $i, state, kind, app: (.effective_app // .app // "")}' &gt; "$work/status-$i-${b#block:}" ) &amp;
     done
-    wait
-  ) &amp;
-done
-wait
-tabs="$(for f in "$work"/tabs/*(N); do printf '{"%s":%s}\n' "session:${f:t}" "$(&lt;"$f")"; done | jq -s 'add // {}')"
-# Per session: the most urgent status, and how many panes wait for the user.
-states="$(cat "$work"/status/*(N) | jq -s '
-  def rank: {"blocked": 4, "error": 3, "working": 2, "done": 1}[.state] // 0;
-  [.[] | select(rank &gt; 0)] | group_by(.sid)
-  | map({key: .[0].sid, value: {top: (sort_by(-rank) | .[0]), waiting: (map(select(.state == "blocked")) | length)}})
-  | from_entries')"
-rm -rf "$work"
+    (( i++ ))
+  done
+  wait
+  details="$(cat "$work"/*(N) | jq -s '.')"
+  rm -rf "$work"
 
-out="$(print -r -- "$json" | jq --arg h "$host_name" --arg hk "$host" --argjson tabs "$tabs" --argjson states "$states" '
+  print -r -- "$inspect" | jq --arg h "$host_name" --arg hk "$host" --arg sid "$sid" --arg sn "$session_name" \
+    --argjson details "$details" --arg q "${query#* › }" '
+    
   # Friendly names for the AI tools that report a status. Other programs keep the name they report.
   def who: {"claude-code": "Claude", "claude": "Claude", "antigravity": "Antigravity", "agy": "Antigravity",
             "copilot": "Copilot", "gemini": "Gemini", "codex": "Codex", "opencode": "OpenCode"}[.app]
            // (if .app == "" then "A program" else .app end);
   def phrase:
     if .state == "blocked" then "⚠️ " + who + ({"permission": " needs permission", "question": " has a question",
-                                         "auth": " needs a login"}[.kind // ""] // " waits for you")
+                                                "auth": " needs a login"}[.kind // ""] // " waits for you")
     elif .state == "error" then "🔴 " + who + " stopped with an error"
     elif .state == "working" then "🟠 " + who + " is working"
     else "🟢 " + who + " is done" end;
-  [.sessions[] | (.label // "unnamed") as $name | ($tabs[.session_id] // 0) as $n | $states[.session_id] as $st
-   | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session"} as $v
-   | (if $st == null then "" elif $st.waiting &gt; 1 then " · ⚠️ \($st.waiting) programs wait for you"
-      else " · " + ($st.top | phrase) end) as $state | {
-    title: $name, match: $name, arg: .session_id, variables: $v, waiting: (($st.waiting // 0) &gt; 0),
-    subtitle: "\($h) · \($n) \(if $n == 1 then "tab" else "tabs" end)\($state)",
-    icon: {path: "icons/\(if ($st.waiting // 0) &gt; 0 then "session-waiting" else "session" end).png"},
-    mods: {
-      cmd:  {valid: true, arg: "", variables: $v, subtitle: "Rename \"\($name)\"", icon: {path: "icons/rename.png"}},
-      alt:  {valid: true, arg: "", variables: $v, subtitle: "Run a command in \"\($name)\"", icon: {path: "icons/run.png"}},
-      ctrl: {valid: true, arg: "", variables: $v, subtitle: "Close \"\($name)\"", icon: {path: "icons/close.png"}}
-    }}]
-  # Sessions that wait for the user come first. The rest stay in name order.
-  | sort_by([(if .waiting then 0 else 1 end), (.title | ascii_downcase)]) | map(del(.waiting))
-  | {items: (if length == 0
-      then [{title: "No Sessions on \($h)", subtitle: "Use rxn to create one", valid: false, icon: {path: "icons/session.png"}}]
-      else . end)}')"
-mkdir -p "$cache_dir" &amp;&amp; print -r -- "$out" &gt; "$cache_file"
-print -r -- "$out"
+  def rank: {"blocked": 4, "error": 3, "working": 2, "done": 1}[.state] // 0;
+  # The most urgent status of a group of records, as " · PHRASE", and how many of them wait for the user.
+  def summary: [.[] | select(rank &gt; 0)] | (map(select(.state == "blocked")) | length) as $w
+    | {waiting: $w, text: (if length == 0 then "" elif $w &gt; 1 then " · ⚠️ \($w) programs wait for you"
+                           else " · " + (sort_by(-rank) | .[0] | phrase) end)};
+
+    [.windows | to_entries[] | .key as $i | .value as $w
+     | ($details | map(select(.i == $i))) as $d
+     | ($d | map(select(.title != null)) | .[0].title // "") as $title
+     | ($d | map(select(has("program"))) | .[0] // {}) as $p
+     | ($d | map(select(has("state"))) | summary) as $st
+     | ([$w.layers[].blocks[]?] | length) as $panes
+     | (if ($w.label // "" | test("^Window [0-9a-f]{8}$") | not) and ($w.label // "") != "" then $w.label
+        # A shell sets "user@host:folder" as its title. The subtitle has the folder, so show the program instead.
+        elif $title != "" and ($title | test("^[^ ]+@[^ ]+:") | not) then $title
+        elif ($p.program // "") != "" then ($p.program | split("/") | last | ltrimstr("-"))
+        else "Tab \($i + 1)" end) as $name
+     | {session_id: $sid, session_name: $sn, host: $hk, host_name: $h, step: "session", window_id: $w.window_id} as $v
+     | {title: $name, match: $name, arg: $sid, variables: $v,
+        subtitle: "Tab \($i + 1)\(if ($p.cwd // "") != "" then " · " + ($p.cwd | sub("^/(Users|home)/[^/]+"; "~")) else "" end)\(if $panes &gt; 1 then " · \($panes) panes" else "" end)\($st.text)",
+        icon: {path: "icons/\(if $st.waiting &gt; 0 then "session-waiting" else "session" end).png"},
+        mods: {cmd: {valid: false, subtitle: "Open the tab first"}, alt: {valid: false, subtitle: "Open the tab first"},
+               ctrl: {valid: false, subtitle: "Open the tab first"}}}]
+    | {items: .} | 
+  ($q | ascii_downcase | split(" ") | map(select(. != ""))) as $terms
+  | .items |= (if ($terms | length) == 0 then . else map(select(.valid == false or
+      (((.match // .title) | ascii_downcase) as $m | all($terms[]; . as $t | $m | contains($t))))) end)
+'
+  exit 0
+fi
+
+# Cache per host, so the list opens at once when you come back to it. Remote hosts go over ssh.
+session_items() {
+  local ttl=5; [[ "$host" != local ]] &amp;&amp; ttl=10
+  if [[ -f "$cache_file" ]] &amp;&amp; (( $(date +%s) - $(stat -f %m "$cache_file") &lt; ttl )); then
+    cat "$cache_file"; return
+  fi
+
+  json="$(rex "${srv[@]}" ls --json 2&gt;&amp;1)" || warn "Cannot Reach $host_name" "Check that $host_name is on and Rex runs there"
+
+  # In parallel: one inspect call per session for its tabs, then one status call per pane.
+  # Programs such as Claude report their status (working, blocked, done) to Rex with OSC 7501.
+  work="$(mktemp -d)"; mkdir -p "$work/tabs" "$work/status"
+  for sid in $(print -r -- "$json" | jq -r '.sessions[].session_id'); do
+    (
+      inspect="$(rex "${srv[@]}" session inspect "$sid" --json 2&gt;/dev/null)"
+      print -r -- "$inspect" | jq '.windows | length' &gt; "$work/tabs/${sid#session:}"
+      for b in $(print -r -- "$inspect" | jq -r '[.. | objects | .block_id? // empty] | unique | .[]'); do
+        ( rex "${srv[@]}" api call com.superlogical.terminal.program_status \
+            "{\"session_id\":\"$sid\",\"block_id\":\"$b\",\"args\":{}}" 2&gt;/dev/null \
+          | jq -c --arg s "$sid" '.records[]? | {sid: $s, state, kind, app: (.effective_app // .app // "")}' \
+          &gt; "$work/status/${sid#session:}__${b#block:}" ) &amp;
+      done
+      wait
+    ) &amp;
+  done
+  wait
+  tabs="$(for f in "$work"/tabs/*(N); do printf '{"%s":%s}\n' "session:${f:t}" "$(&lt;"$f")"; done | jq -s 'add // {}')"
+  states="$(cat "$work"/status/*(N) | jq -s '.')"
+  rm -rf "$work"
+
+  out="$(print -r -- "$json" | jq --arg h "$host_name" --arg hk "$host" --argjson tabs "$tabs" --argjson states "$states" '
+    
+  # Friendly names for the AI tools that report a status. Other programs keep the name they report.
+  def who: {"claude-code": "Claude", "claude": "Claude", "antigravity": "Antigravity", "agy": "Antigravity",
+            "copilot": "Copilot", "gemini": "Gemini", "codex": "Codex", "opencode": "OpenCode"}[.app]
+           // (if .app == "" then "A program" else .app end);
+  def phrase:
+    if .state == "blocked" then "⚠️ " + who + ({"permission": " needs permission", "question": " has a question",
+                                                "auth": " needs a login"}[.kind // ""] // " waits for you")
+    elif .state == "error" then "🔴 " + who + " stopped with an error"
+    elif .state == "working" then "🟠 " + who + " is working"
+    else "🟢 " + who + " is done" end;
+  def rank: {"blocked": 4, "error": 3, "working": 2, "done": 1}[.state] // 0;
+  # The most urgent status of a group of records, as " · PHRASE", and how many of them wait for the user.
+  def summary: [.[] | select(rank &gt; 0)] | (map(select(.state == "blocked")) | length) as $w
+    | {waiting: $w, text: (if length == 0 then "" elif $w &gt; 1 then " · ⚠️ \($w) programs wait for you"
+                           else " · " + (sort_by(-rank) | .[0] | phrase) end)};
+
+    [.sessions[] | (.label // "unnamed") as $name | ($tabs[.session_id] // 0) as $n
+     | .session_id as $id | ($states | map(select(.sid == $id)) | summary) as $st
+     | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session", window_id: ""} as $v | {
+      title: $name, match: $name, arg: .session_id, variables: $v, waiting: ($st.waiting &gt; 0),
+      # Tab types "NAME › ", which shows the tabs of the session.
+      autocomplete: "\($name) › ",
+      subtitle: "\($h) · \($n) \(if $n == 1 then "tab" else "tabs" end)\($st.text)",
+      icon: {path: "icons/\(if $st.waiting &gt; 0 then "session-waiting" else "session" end).png"},
+      mods: {
+        cmd:  {valid: true, arg: "", variables: $v, subtitle: "Rename \"\($name)\"", icon: {path: "icons/rename.png"}},
+        alt:  {valid: true, arg: "", variables: $v, subtitle: "Run a command in \"\($name)\"", icon: {path: "icons/run.png"}},
+        ctrl: {valid: true, arg: "", variables: $v, subtitle: "Close \"\($name)\"", icon: {path: "icons/close.png"}}
+      }}]
+    # Sessions that wait for the user come first. The rest stay in name order.
+    | sort_by([(if .waiting then 0 else 1 end), (.title | ascii_downcase)]) | map(del(.waiting))
+    | {items: (if length == 0
+        then [{title: "No Sessions on \($h)", subtitle: "Use rxn to create one", valid: false, icon: {path: "icons/session.png"}}]
+        else . end)}')"
+  mkdir -p "$cache_dir" &amp;&amp; print -r -- "$out" &gt; "$cache_file"
+  print -r -- "$out"
+}
+
+session_items | jq --arg q "$query" '
+  ($q | ascii_downcase | split(" ") | map(select(. != ""))) as $terms
+  | .items |= (if ($terms | length) == 0 then . else map(select(.valid == false or
+      (((.match // .title) | ascii_downcase) as $m | all($terms[]; . as $t | $m | contains($t))))) end)
+'
 </string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
@@ -610,7 +778,10 @@ show_session() {
     sleep 0.3
   done
   [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
-  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+  # The app keeps its own active tab, so a tab row passes window_id to session.select.
+  local tab=()
+  [[ -n "${window_id:-}" ]] &amp;&amp; tab=(window_id="$window_id")
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" "${tab[@]}" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
 }
 
 show_session "$1"
@@ -725,7 +896,10 @@ show_session() {
     sleep 0.3
   done
   [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
-  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+  # The app keeps its own active tab, so a tab row passes window_id to session.select.
+  local tab=()
+  [[ -n "${window_id:-}" ]] &amp;&amp; tab=(window_id="$window_id")
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" "${tab[@]}" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
 }
 
 out="$(rex "${srv[@]}" session rename "$session_id" "$1" 2&gt;&amp;1)" || { notify "Cannot rename the session: $out"; exit 1; }
@@ -842,7 +1016,10 @@ show_session() {
     sleep 0.3
   done
   [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
-  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+  # The app keeps its own active tab, so a tab row passes window_id to session.select.
+  local tab=()
+  [[ -n "${window_id:-}" ]] &amp;&amp; tab=(window_id="$window_id")
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" "${tab[@]}" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
 }
 
 cmd="${${1##[[:space:]]#}%%[[:space:]]#}"
@@ -959,7 +1136,10 @@ show_session() {
     sleep 0.3
   done
   [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
-  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+  # The app keeps its own active tab, so a tab row passes window_id to session.select.
+  local tab=()
+  [[ -n "${window_id:-}" ]] &amp;&amp; tab=(window_id="$window_id")
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" "${tab[@]}" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
 }
 
 [[ "$1" == yes ]] || exit 0
@@ -1050,7 +1230,11 @@ if (( ${#remotes} &gt; 0 )); then
        variables: {host: $key, host_name: $name, step: "host"},
        mods: {cmd: {valid: false}, alt: {valid: false}, ctrl: {valid: false}}};
     {items: [.[] | if . == "local" then item("local"; "This Mac"; "this-mac") else item(.; .; $icons[.] // "remote-host") end]}
-    + (if $rerun == 1 then {rerun: 0.5} else {} end)'
+    + (if $rerun == 1 then {rerun: 0.5} else {} end)' | jq --arg q "" '
+  ($q | ascii_downcase | split(" ") | map(select(. != ""))) as $terms
+  | .items |= (if ($terms | length) == 0 then . else map(select(.valid == false or
+      (((.match // .title) | ascii_downcase) as $m | all($terms[]; . as $t | $m | contains($t))))) end)
+'
   exit 0
 fi
 host=local
@@ -1221,7 +1405,10 @@ show_session() {
     sleep 0.3
   done
   [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
-  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+  # The app keeps its own active tab, so a tab row passes window_id to session.select.
+  local tab=()
+  [[ -n "${window_id:-}" ]] &amp;&amp; tab=(window_id="$window_id")
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" "${tab[@]}" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
 }
 
 command=()
@@ -1260,6 +1447,7 @@ Search your Rex sessions via the `rxl` keyword.
 * &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Rename the session.
 * &lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Run a command in a new tab of the session, such as Claude.
 * &lt;kbd&gt;⌃&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Close the session. Rex Fred asks first.
+* &lt;kbd&gt;⇥&lt;/kbd&gt; Show the tabs of the session. &lt;kbd&gt;↩&lt;/kbd&gt; on a tab opens Rex on that tab.
 
 Each session also shows what its programs report, such as “Claude needs permission”. Sessions that wait for you come first, with an orange icon.
 

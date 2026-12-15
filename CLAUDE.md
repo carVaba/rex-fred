@@ -7,9 +7,9 @@ An Alfred 6 workflow that opens and manages Rex sessions on this Mac and on remo
 | Path | What it is |
 |---|---|
 | `build.py` | Joins the files in `src/` into scripts, and holds the canvas layout. It rewrites `workflow/info.plist` |
-| `src/filters/*.zsh` | One file per Script Filter |
+| `src/filters/*.zsh` | One file per Script Filter. `sessions.zsh` includes `tabs.zsh`, the tab list |
 | `src/actions/*.zsh` | One file per Run Script action |
-| `src/shared/` | Parts the scripts share: `PATH`, the host flag and cache, `show_session`, and the host step |
+| `src/shared/` | Parts the scripts share: `PATH`, the host flag and cache, `show_session`, the host step, and the jq parts |
 | `src/readme.md` | The readme that Alfred shows |
 | `workflow/info.plist` | Generated. Do not edit it by hand |
 | `workflow/icon.png` | The workflow icon (512 px, transparent corners) |
@@ -47,6 +47,11 @@ Alfred reloads the workflow by itself.
 - Session rows show the most urgent program status of their panes (`com.superlogical.terminal.program_status`,
   one call per pane, in parallel). Programs report it with OSC 7501. Blocked sessions sort first, with the orange
   `session-waiting` icon. In zsh, never name a variable `status`: it is read-only.
+- Tab on a session row autocompletes `NAME › `. The same Script Filter then lists the tabs of that session
+  (title, process, and status of each window). Because of this, the session lists filter themselves
+  (`FILTER_JQ`): `alfredfiltersresults` is off.
+- ↩ on a tab sets `window_id`. `show_session` passes it to the app's `session.select`. The app keeps its own
+  active tab, so `session.focus_window` on the server does not move the app.
 - The keywords are workflow settings (`list_keyword`, `new_keyword`), with the defaults `rxl` and `rxn`.
 
 ## Rules
