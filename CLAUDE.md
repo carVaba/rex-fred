@@ -9,7 +9,8 @@ An Alfred 6 workflow that opens and manages Rex sessions on this Mac and on remo
 | `build.py` | The source of truth. Holds every inline zsh script and the canvas layout. It rewrites `workflow/info.plist` |
 | `workflow/info.plist` | Generated. Do not edit it by hand |
 | `workflow/icon.png` | The workflow icon (512 px, transparent corners) |
-| `workflow/icons/*.png` | Row icons: SF Symbols rendered at 128 px |
+| `workflow/icons/*.png` | Row icons at 128 px: SF Symbols, and `os-*.png` logos from `scripts/logos/` |
+| `scripts/logos/*.svg` | Linux and Windows logos from Simple Icons (CC0) |
 | `scripts/render-icons.swift` | Renders `workflow/icons/` again |
 | `scripts/package.sh` | Builds the release file. Set `VERSION` in `build.py` first |
 
@@ -35,6 +36,9 @@ Alfred reloads the workflow by itself.
 - `rxn` (Script Filter) takes the session name. With remote hosts, it shows the hosts first.
   - ↩ creates and opens the session. ⌘↩ also starts `claude --name NAME` in it.
 - A Conditional on `{var:step}` (`host`, `session`, `name`) decides if a row goes to the next list or to the action.
+- Remote host rows show the OS logo. The OS comes from the primary listener in `rex -S HOST api call server.status`,
+  looked up once in the background and cached in `$alfred_workflow_cache/os-HOST`. Delete that file to look it up again.
+  `rerun: 0.5` makes Alfred refresh the list while a lookup runs. This Mac keeps the laptop icon.
 - The keywords are workflow settings (`list_keyword`, `new_keyword`), with the defaults `rxl` and `rxn`.
 
 ## Rules

@@ -54,14 +54,16 @@
 
 ### Other Macs
 
-Rex Fred reads your Rex hosts (`rex hosts`). With one or more remote Macs, `rxl` and `rxn` ask for the Mac first.
+Rex Fred reads your Rex hosts (`rex hosts`). With one or more remote hosts, `rxl` and `rxn` ask for the host first.
+Each remote host shows the logo of its system: macOS, Linux, or Windows.
 
 ### What the icons mean
 
 | Icon | Meaning |
 |---|---|
 | <img src="workflow/icons/this-mac.png" width="20"> | This Mac |
-| <img src="workflow/icons/remote-host.png" width="20"> | Another Mac |
+| <img src="workflow/icons/os-macos.png" width="20"> <img src="workflow/icons/os-linux.png" width="20"> <img src="workflow/icons/os-windows.png" width="20"> | A remote host on macOS, Linux, or Windows |
+| <img src="workflow/icons/remote-host.png" width="20"> | A remote host with an unknown system |
 | <img src="workflow/icons/session.png" width="20"> | A session |
 | <img src="workflow/icons/claude.png" width="20"> | Start Claude |
 | <img src="workflow/icons/close.png" width="20"> | Close |
