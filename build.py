@@ -1,6 +1,6 @@
 import os, plistlib, sys, uuid
 
-VERSION = '1.1.0'
+VERSION = '1.1.1'
 
 # Usage: python3 build.py [path/to/info.plist]. Rewrites the objects, connections and scripts of the plist in place.
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'workflow', 'info.plist')
