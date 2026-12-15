@@ -233,7 +233,7 @@
 	<key>createdby</key>
 	<string>Carlos Alfredo Baez Rojas</string>
 	<key>description</key>
-	<string>Helper for Rex</string>
+	<string>Open and manage Rex terminal sessions</string>
 	<key>disabled</key>
 	<false/>
 	<key>name</key>
@@ -1186,33 +1186,37 @@ show_session "$(print -r -- "$out" | jq -r '.session_id')"
 		</dict>
 	</array>
 	<key>readme</key>
-	<string>Open, create, rename, and close **Rex** sessions from Alfred. On this Mac and on your other Macs.
+	<string>## Setup
 
-## Open a session: `rxl`
+In the Rex app, turn on Remote Control. Rex Fred uses it to bring a session to the front.
 
-Type `rxl`, then a few letters of the session name.
+## Usage
 
-- **↩** Open the session in Rex
-- **⌘↩** Rename it
-- **⌥↩** Run a command in a new tab, for example Claude
-- **⌃↩** Close it (Rex Fred asks first)
+Search your Rex sessions via the `rxl` keyword.
 
-## Create a session: `rxn`
+![Searching Rex sessions](images/rxl.png)
 
-Type `rxn`, then the name of the new session.
+* &lt;kbd&gt;↩&lt;/kbd&gt; Open the session in Rex.
+* &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Rename the session.
+* &lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Run a command in a new tab of the session, such as Claude.
+* &lt;kbd&gt;⌃&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Close the session. Rex Fred asks first.
 
-- **↩** Create it and open it
-- **⌘↩** Create it and start Claude in it
+Create a session via the `rxn` keyword.
 
-## Remote hosts
+![Creating a Rex session](images/rxn.png)
 
-With remote hosts in Rex, you choose the host first. Each host shows the logo of its system: macOS, Linux, or Windows.
+* &lt;kbd&gt;↩&lt;/kbd&gt; Create the session and open it.
+* &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Create the session and start Claude in it.
 
-## Settings
+With remote hosts in Rex, both keywords ask for the host first. Each host shows the logo of its system: macOS, Linux, or Windows.
 
-Change the keywords with the **Configure Workflow** button.
+![Choosing a Rex host](images/hosts.png)
 
-[Help and source code on GitHub](https://github.com/carVaba/rex-fred)</string>
+Change the keywords in the Workflow’s Configuration.
+
+---
+
+Made by carVaba with the help of Claude Code, an AI tool by Anthropic. [Source code and help on GitHub](https://github.com/carVaba/rex-fred).</string>
 	<key>uidata</key>
 	<dict>
 		<key>08BB6357-6302-5666-8344-1293C339772B</key>
@@ -1360,7 +1364,7 @@ Change the keywords with the **Configure Workflow** button.
 		</dict>
 	</array>
 	<key>version</key>
-	<string>1.1.1</string>
+	<string>1.2.0</string>
 	<key>webaddress</key>
 	<string>https://github.com/carVaba/rex-fred</string>
 </dict>

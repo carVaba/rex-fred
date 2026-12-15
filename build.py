@@ -1,6 +1,6 @@
 import os, plistlib, sys, uuid
 
-VERSION = '1.1.1'
+VERSION = '1.2.0'
 
 # Usage: python3 build.py [path/to/info.plist]. Rewrites the objects, connections and scripts of the plist in place.
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'workflow', 'info.plist')
@@ -303,32 +303,37 @@ d['userconfigurationconfig'] = [
         ('new_keyword', 'New Session Keyword', 'rxn', 'Choose a host, then name a new session')]]
 d['version'] = VERSION
 d['webaddress'] = 'https://github.com/carVaba/rex-fred'
-d['readme'] = '''Open, create, rename, and close **Rex** sessions from Alfred. On this Mac and on your other Macs.
+d['description'] = 'Open and manage Rex terminal sessions'
+d['readme'] = '''## Setup
 
-## Open a session: `rxl`
+In the Rex app, turn on Remote Control. Rex Fred uses it to bring a session to the front.
 
-Type `rxl`, then a few letters of the session name.
+## Usage
 
-- **↩** Open the session in Rex
-- **⌘↩** Rename it
-- **⌥↩** Run a command in a new tab, for example Claude
-- **⌃↩** Close it (Rex Fred asks first)
+Search your Rex sessions via the `rxl` keyword.
 
-## Create a session: `rxn`
+![Searching Rex sessions](images/rxl.png)
 
-Type `rxn`, then the name of the new session.
+* <kbd>↩</kbd> Open the session in Rex.
+* <kbd>⌘</kbd><kbd>↩</kbd> Rename the session.
+* <kbd>⌥</kbd><kbd>↩</kbd> Run a command in a new tab of the session, such as Claude.
+* <kbd>⌃</kbd><kbd>↩</kbd> Close the session. Rex Fred asks first.
 
-- **↩** Create it and open it
-- **⌘↩** Create it and start Claude in it
+Create a session via the `rxn` keyword.
 
-## Remote hosts
+![Creating a Rex session](images/rxn.png)
 
-With remote hosts in Rex, you choose the host first. Each host shows the logo of its system: macOS, Linux, or Windows.
+* <kbd>↩</kbd> Create the session and open it.
+* <kbd>⌘</kbd><kbd>↩</kbd> Create the session and start Claude in it.
 
-## Settings
+With remote hosts in Rex, both keywords ask for the host first. Each host shows the logo of its system: macOS, Linux, or Windows.
 
-Change the keywords with the **Configure Workflow** button.
+![Choosing a Rex host](images/hosts.png)
 
-[Help and source code on GitHub](https://github.com/carVaba/rex-fred)'''
+Change the keywords in the Workflow’s Configuration.
+
+---
+
+Made by carVaba with the help of Claude Code, an AI tool by Anthropic. [Source code and help on GitHub](https://github.com/carVaba/rex-fred).'''
 plistlib.dump(d, open(path, 'wb'))
 print(f'{len(objects)} objects, {sum(len(v) for v in connections.values())} connections')
