@@ -1640,7 +1640,7 @@ Made by carVaba with the help of Claude Code, an AI tool by Anthropic. [Source c
 		</dict>
 	</array>
 	<key>version</key>
-	<string>1.2.0</string>
+	<string>1.3.0</string>
 	<key>webaddress</key>
 	<string>https://github.com/carVaba/rex-fred</string>
 </dict>

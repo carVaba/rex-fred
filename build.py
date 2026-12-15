@@ -1,6 +1,6 @@
 import os, plistlib, re, sys, uuid
 
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 
 # Usage: python3 build.py [path/to/info.plist]. Rewrites the objects, connections and scripts of the plist in place.
 # The scripts live in src/: filters/ for Script Filters, actions/ for Run Script actions, shared/ for the parts
