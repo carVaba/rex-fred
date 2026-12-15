@@ -1,0 +1,69 @@
+# Rex Fred
+
+An Alfred 6 workflow that opens and manages Rex sessions on this Mac and on remote Rex hosts.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `build.py` | The source of truth. Holds every inline zsh script and the canvas layout. It rewrites `workflow/info.plist` |
+| `workflow/info.plist` | Generated. Do not edit it by hand |
+| `workflow/icon.png` | The workflow icon (512 px, transparent corners) |
+| `workflow/icons/*.png` | Row icons: SF Symbols rendered at 128 px |
+| `scripts/render-icons.swift` | Renders `workflow/icons/` again |
+
+## Commands
+
+```sh
+python3 build.py                                  # regenerate workflow/info.plist
+plutil -lint workflow/info.plist                  # check the plist
+swift scripts/render-icons.swift workflow/icons   # regenerate the row icons
+```
+
+The live copy that Alfred runs is in
+`~/.config/nvim/Alfred.alfredpreferences/workflows/user.workflow.B470894F-44D4-4D3C-A0C2-2EDB6CEB2360/`.
+To install a change, copy `workflow/info.plist`, `workflow/icon.png`, and `workflow/icons/` there.
+Alfred reloads the workflow by itself.
+
+## How the workflow works
+
+- `rxl` (Script Filter) shows the sessions. With remote hosts in `rex hosts`, it shows the hosts first.
+  - ↩ opens the session in the Rex app (`rex -C CLIENT do session.select`).
+  - ⌘↩ renames, ⌥↩ runs a command in a new tab, ⌃↩ closes (after a confirm step).
+- `rxn` (Script Filter) takes the session name. With remote hosts, it shows the hosts first.
+  - ↩ creates and opens the session. ⌘↩ also starts `claude --name NAME` in it.
+- A Conditional on `{var:step}` (`host`, `session`, `name`) decides if a row goes to the next list or to the action.
+- The keywords are workflow settings (`list_keyword`, `new_keyword`), with the defaults `rxl` and `rxn`.
+
+## Rules
+
+- Change `build.py`, run it, and commit `build.py` and `workflow/info.plist` together.
+- Keep the node IDs stable: `uid()` counts objects in order. Add a new object at the end of the layout,
+  or accept that the IDs after it change.
+- A row that leads into another Script Filter must send `arg: ""`. Alfred types the arg into the next search field.
+- Put every variable that later steps need into each row's `variables`, and into each mod's `variables` too.
+  A mod's `variables` replace the row's.
+- In a confirm list for a destructive action, the safe row comes first.
+- Clear the session cache (`rm -f "$cache_file"`) after an action that changes sessions.
+- Look and feel follows macOS: Title Case titles that start with a verb, short subtitles without a final period,
+  one SF Symbol per row type in neutral gray, red only for destructive actions.
+  Key hints go in the mod subtitles, not in the main subtitle.
+- Scripts run with `/bin/zsh --no-rcs` and Alfred's minimal environment. Set `PATH` in the script. Rex is in
+  `~/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS`.
+
+## Test
+
+Run an inline script the way Alfred does, with a clean environment and the variables of the step:
+
+```sh
+J=$(plutil -convert json -o - workflow/info.plist)
+script() { print -r -- "$J" | jq -r --arg t "$1" '.objects[] | select(.config.title == $t) | .config.script'; }
+env -i HOME=$HOME /bin/zsh --no-rcs -c "$(script 'Open Rex Session')" zsh "" | jq .
+env -i HOME=$HOME host=local host_name="This Mac" session_name=demo \
+  /bin/zsh --no-rcs -c "$(script 'Close This Session?')" zsh "" | jq .
+```
+
+- Test actions that change state (create, rename, run, close) on a temporary session, for example
+  `rex new rexfred-test`, and close it after the test.
+- To test the "several hosts" path without a real host, define a `rex` shell function in the test
+  that returns a fake `rex hosts --json`.
