@@ -6,7 +6,11 @@ An Alfred 6 workflow that opens and manages Rex sessions on this Mac and on remo
 
 | Path | What it is |
 |---|---|
-| `build.py` | The source of truth. Holds every inline zsh script and the canvas layout. It rewrites `workflow/info.plist` |
+| `build.py` | Joins the files in `src/` into scripts, and holds the canvas layout. It rewrites `workflow/info.plist` |
+| `src/filters/*.zsh` | One file per Script Filter |
+| `src/actions/*.zsh` | One file per Run Script action |
+| `src/shared/` | Parts the scripts share: `PATH`, the host flag and cache, `show_session`, and the host step |
+| `src/readme.md` | The readme that Alfred shows |
 | `workflow/info.plist` | Generated. Do not edit it by hand |
 | `workflow/icon.png` | The workflow icon (512 px, transparent corners) |
 | `workflow/icons/*.png` | Row icons at 128 px: SF Symbols, and `os-*.png` logos from `scripts/logos/` |
@@ -44,7 +48,9 @@ Alfred reloads the workflow by itself.
 
 ## Rules
 
-- Change `build.py`, run it, and commit `build.py` and `workflow/info.plist` together.
+- Change the files in `src/` (or the layout in `build.py`), run `python3 build.py`, and commit them
+  with `workflow/info.plist`. A line `{{name.ext}}` in a file includes the file `name.ext` from `src/`.
+  Keep every file name in `src/` unique.
 - Keep the node IDs stable: `uid()` counts objects in order. Add a new object at the end of the layout,
   or accept that the IDs after it change.
 - A row that leads into another Script Filter must send `arg: ""`. Alfred types the arg into the next search field.
