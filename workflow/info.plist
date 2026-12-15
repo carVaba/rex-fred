@@ -1284,7 +1284,9 @@ On a new session name: ⌘↩ creates it and starts Claude.</string>
 			<string>new_keyword</string>
 		</dict>
 	</array>
+	<key>version</key>
+	<string>1.0.0</string>
 	<key>webaddress</key>
-	<string></string>
+	<string>https://github.com/carVaba/rex-fred</string>
 </dict>
 </plist>

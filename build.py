@@ -1,5 +1,7 @@
 import os, plistlib, sys, uuid
 
+VERSION = '1.0.0'
+
 # Usage: python3 build.py [path/to/info.plist]. Rewrites the objects, connections and scripts of the plist in place.
 path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'workflow', 'info.plist')
 d = plistlib.load(open(path, 'rb'))
@@ -271,6 +273,8 @@ d['userconfigurationconfig'] = [
     for var, label, default, desc in [
         ('list_keyword', 'Open Session Keyword', 'rxl', 'Choose a host, then open a session'),
         ('new_keyword', 'New Session Keyword', 'rxn', 'Choose a host, then name a new session')]]
+d['version'] = VERSION
+d['webaddress'] = 'https://github.com/carVaba/rex-fred'
 d['readme'] = '''Rex Fred opens and manages Rex sessions on This Mac and on your remote hosts.
 
 rxl: open a session. With remote hosts, choose the host first.
