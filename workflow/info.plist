@@ -1477,6 +1477,8 @@ Search your Rex sessions via the `rxl` keyword.
 
 Each session also shows what its programs report, such as “Claude needs permission”. Sessions that wait for you come first, with an orange icon.
 
+![The tabs of a Rex session](images/tabs.png)
+
 Create a session via the `rxn` keyword.
 
 ![Creating a Rex session](images/rxn.png)

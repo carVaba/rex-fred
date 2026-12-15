@@ -43,6 +43,8 @@
 
 ### `rxl`: your sessions
 
+<img src="workflow/images/rxl.png" width="560" alt="Rex sessions with their status">
+
 | Press | To |
 |---|---|
 | <kbd>↩</kbd> | Open the session in Rex |
@@ -51,6 +53,8 @@
 | <kbd>⌃</kbd><kbd>↩</kbd> | Close it. Rex Fred asks first |
 | <kbd>⇥</kbd> | Show its tabs, with their names, folders, and status. <kbd>↩</kbd> on a tab opens Rex on that tab |
 | On a tab: <kbd>⌘</kbd><kbd>↩</kbd> / <kbd>⌥</kbd><kbd>↩</kbd> / <kbd>⌃</kbd><kbd>↩</kbd> | Rename the tab / run a command in a new pane beside it / close the tab (asks first) |
+
+<img src="workflow/images/tabs.png" width="560" alt="The tabs of a Rex session">
 
 ### `rxn`: a new session
 
