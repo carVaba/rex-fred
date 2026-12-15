@@ -1,0 +1,93 @@
+<p align="center">
+  <img src="workflow/icon.png" width="128" alt="Rex Fred icon">
+</p>
+
+<h1 align="center">Rex Fred</h1>
+
+<p align="center">
+  Open, create, rename and close Rex sessions from Alfred.<br>
+  On this Mac and on your other Macs.
+</p>
+
+<p align="center">
+  <a href="https://github.com/carVaba/rex-fred/releases/latest"><b>Download</b></a> ·
+  <a href="#how-to-use">How to use</a> ·
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
+
+<p align="center">
+  <img src="docs/demo.gif" width="680" alt="Rex Fred demo">
+</p>
+
+## Features
+
+- Find any Rex session as you type, with its tab count.
+- Create a session and open it at once.
+- Start Claude, or any command, in a new tab of a session.
+- Rename and close sessions. Closing always asks first.
+- Works with remote Macs. If you have only one Mac, the host step disappears.
+
+## Install
+
+1. [Download `Rex-Fred.alfredworkflow`](https://github.com/carVaba/rex-fred/releases/latest).
+2. Double-click it, then click **Import** in Alfred.
+
+**You need:** [Alfred](https://www.alfredapp.com) 6 with the Powerpack, and the Rex app.
+
+## How to use
+
+### `rxl`: your sessions
+
+| Press | To |
+|---|---|
+| <kbd>↩</kbd> | Open the session in Rex |
+| <kbd>⌘</kbd><kbd>↩</kbd> | Rename it |
+| <kbd>⌥</kbd><kbd>↩</kbd> | Run a command in a new tab. The first suggestion is `claude --name <session>` |
+| <kbd>⌃</kbd><kbd>↩</kbd> | Close it. Rex Fred asks first |
+
+### `rxn`: a new session
+
+| Press | To |
+|---|---|
+| <kbd>↩</kbd> | Create the session and open it |
+| <kbd>⌘</kbd><kbd>↩</kbd> | Create it and start Claude in it |
+
+### Other Macs
+
+Rex Fred reads your Rex hosts (`rex hosts`). With one or more remote Macs, `rxl` and `rxn` ask for the Mac first.
+
+### What the icons mean
+
+| Icon | Meaning |
+|---|---|
+| <img src="workflow/icons/this-mac.png" width="20"> | This Mac |
+| <img src="workflow/icons/remote-host.png" width="20"> | Another Mac |
+| <img src="workflow/icons/session.png" width="20"> | A session |
+| <img src="workflow/icons/claude.png" width="20"> | Start Claude |
+| <img src="workflow/icons/close.png" width="20"> | Close |
+
+## Settings
+
+Alfred Preferences → Workflows → Rex Fred → **Configure Workflow…**
+
+| Setting | Default | What it does |
+|---|---|---|
+| Open Session Keyword | `rxl` | Shows your sessions |
+| New Session Keyword | `rxn` | Creates a session |
+
+## Troubleshooting
+
+| You see | Do this |
+|---|---|
+| "Rex on … is not connected" | Open Rex, then try again. |
+| Nothing happens when you open a session | In Rex, turn on **Remote Control**. |
+| "Cannot Reach *host*" | Make sure that Mac is on and Rex runs there. Check with `rex hosts check`. |
+
+## Contributing
+
+Bug reports, ideas, and pull requests are welcome.
+Fork the repo, make your change on a branch, and open a pull request to `main`.
+
+## License
+
+[MIT](LICENSE) © carVaba
