@@ -22,14 +22,38 @@ def host_step(mode):
 # With remote hosts, show the host rows. With only This Mac, skip the host step and continue below.
 remotes=(${(f)"$(rex hosts --json 2>/dev/null | jq -r '.hosts[].host.label')"})
 if (( ${#remotes} > 0 )); then
+  # Rex has no OS field. The primary socket of a server shows its OS: a named pipe on Windows,
+  # ~/Library/Application Support on macOS, another Unix path on Linux. Look it up once in the
+  # background and cache it, so the list never waits for ssh. Alfred reruns the list to show the icon.
+  cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"; mkdir -p "$cache_dir"
+  icons='{}'; rerun=0
+  for h in "${remotes[@]}"; do
+    os_file="$cache_dir/os-${h//\//_}"; tried="$os_file.tried"
+    if [[ -s "$os_file" ]]; then
+      icons="$(jq -c --arg h "$h" --arg i "os-$(<"$os_file")" '. + {($h): $i}' <<< "$icons")"
+      continue
+    fi
+    if [[ ! -f "$tried" ]] || (( $(date +%s) - $(stat -f %m "$tried") > 30 )); then
+      touch "$tried"
+      ( rex -S "$h" --timeout 4s api call server.status '{}' 2>/dev/null | jq -r '
+          [(.listeners // [])[] | select(.primary)][0] // empty
+          | if .transport == "named_pipe" then "windows"
+            elif ((.addresses // [])[0] // .endpoint) | test("/Library/Application(%20| )Support/") then "macos"
+            elif .transport == "unix" then "linux" else empty end' > "$os_file.tmp"
+        [[ -s "$os_file.tmp" ]] && mv "$os_file.tmp" "$os_file" || rm -f "$os_file.tmp" ) >/dev/null 2>&1 &!
+    fi
+    (( $(date +%s) - $(stat -f %m "$tried") < 6 )) && rerun=1
+  done
   # Empty arg: the next step reads the host from variables, and its search field must start empty.
-  print -l -- local "${remotes[@]}" | jq -R . | jq -s --arg sub "''' + subtitle + r'''" '
+  print -l -- local "${remotes[@]}" | jq -R . | jq -s --arg sub "''' + subtitle + r'''" \
+    --argjson icons "$icons" --argjson rerun "$rerun" '
     def item($key; $name; $icon):
       {title: $name, arg: "", match: "\($name) \($key)", subtitle: "\($sub) \($name)",
        icon: {path: "icons/\($icon).png"},
        variables: {host: $key, host_name: $name, step: "host"},
        mods: {cmd: {valid: false}, alt: {valid: false}, ctrl: {valid: false}}};
-    {items: [.[] | if . == "local" then item("local"; "This Mac"; "this-mac") else item(.; .; "remote-host") end]}'
+    {items: [.[] | if . == "local" then item("local"; "This Mac"; "this-mac") else item(.; .; $icons[.] // "remote-host") end]}
+    + (if $rerun == 1 then {rerun: 0.5} else {} end)'
   exit 0
 fi
 host=local
