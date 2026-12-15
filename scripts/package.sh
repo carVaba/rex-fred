@@ -10,7 +10,7 @@ plutil -lint workflow/info.plist >/dev/null
 
 mkdir -p dist
 rm -f dist/Rex-Fred.alfredworkflow
-(cd workflow && zip -q -r -X ../dist/Rex-Fred.alfredworkflow info.plist icon.png icons -x '.*')
+(cd workflow && zip -q -r -X ../dist/Rex-Fred.alfredworkflow info.plist icon.png icons images -x '.*')
 
 version="$(plutil -extract version raw workflow/info.plist)"
 echo "dist/Rex-Fred.alfredworkflow (version $version)"
