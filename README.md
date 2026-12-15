@@ -50,6 +50,7 @@
 | <kbd>⌥</kbd><kbd>↩</kbd> | Run a command in a new tab. The first suggestion is `claude --name <session>` |
 | <kbd>⌃</kbd><kbd>↩</kbd> | Close it. Rex Fred asks first |
 | <kbd>⇥</kbd> | Show its tabs, with their names, folders, and status. <kbd>↩</kbd> on a tab opens Rex on that tab |
+| On a tab: <kbd>⌘</kbd><kbd>↩</kbd> / <kbd>⌥</kbd><kbd>↩</kbd> / <kbd>⌃</kbd><kbd>↩</kbd> | Rename the tab / run a command in a new pane beside it / close the tab (asks first) |
 
 ### `rxn`: a new session
 

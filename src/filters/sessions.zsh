@@ -41,7 +41,7 @@ session_items() {
     {{status.jq}}
     [.sessions[] | (.label // "unnamed") as $name | ($tabs[.session_id] // 0) as $n
      | .session_id as $id | ($states | map(select(.sid == $id)) | summary) as $st
-     | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session", window_id: ""} as $v | {
+     | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session", window_id: "", tab_name: ""} as $v | {
       title: $name, match: $name, arg: .session_id, variables: $v, waiting: ($st.waiting > 0),
       # Tab types "NAME › ", which shows the tabs of the session.
       autocomplete: "\($name) › ",

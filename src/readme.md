@@ -13,6 +13,7 @@ Search your Rex sessions via the `rxl` keyword.
 * <kbd>⌥</kbd><kbd>↩</kbd> Run a command in a new tab of the session, such as Claude.
 * <kbd>⌃</kbd><kbd>↩</kbd> Close the session. Rex Fred asks first.
 * <kbd>⇥</kbd> Show the tabs of the session. <kbd>↩</kbd> on a tab opens Rex on that tab.
+  On a tab, <kbd>⌘</kbd><kbd>↩</kbd> renames it, <kbd>⌥</kbd><kbd>↩</kbd> runs a command in a new pane beside it, and <kbd>⌃</kbd><kbd>↩</kbd> closes it.
 
 Each session also shows what its programs report, such as “Claude needs permission”. Sessions that wait for you come first, with an orange icon.
 

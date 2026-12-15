@@ -52,6 +52,9 @@ Alfred reloads the workflow by itself.
   (`FILTER_JQ`): `alfredfiltersresults` is off.
 - ↩ on a tab sets `window_id`. `show_session` passes it to the app's `session.select`. The app keeps its own
   active tab, so `session.focus_window` on the server does not move the app.
+- Tab rows also set `tab_name`. With `tab_name` and `window_id` set, rename uses `session.set_window_label`,
+  run adds a pane (`rex run -w WINDOW --split right`), and close uses `session.close_window`.
+  Session rows set both to "", so the same actions act on the whole session.
 - The keywords are workflow settings (`list_keyword`, `new_keyword`), with the defaults `rxl` and `rxn`.
 
 ## Rules

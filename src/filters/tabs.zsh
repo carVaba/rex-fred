@@ -37,12 +37,15 @@ if [[ "$query" == *" › "* ]]; then
         elif $title != "" and ($title | test("^[^ ]+@[^ ]+:") | not) then $title
         elif ($p.program // "") != "" then ($p.program | split("/") | last | ltrimstr("-"))
         else "Tab \($i + 1)" end) as $name
-     | {session_id: $sid, session_name: $sn, host: $hk, host_name: $h, step: "session", window_id: $w.window_id} as $v
+     | {session_id: $sid, session_name: $sn, host: $hk, host_name: $h, step: "session", window_id: $w.window_id, tab_name: $name} as $v
      | {title: $name, match: $name, arg: $sid, variables: $v,
         subtitle: "Tab \($i + 1)\(if ($p.cwd // "") != "" then " · " + ($p.cwd | sub("^/(Users|home)/[^/]+"; "~")) else "" end)\(if $panes > 1 then " · \($panes) panes" else "" end)\($st.text)",
         icon: {path: "icons/\(if $st.waiting > 0 then "session-waiting" else "session" end).png"},
-        mods: {cmd: {valid: false, subtitle: "Open the tab first"}, alt: {valid: false, subtitle: "Open the tab first"},
-               ctrl: {valid: false, subtitle: "Open the tab first"}}}]
+        mods: {
+          cmd:  {valid: true, arg: "", variables: $v, subtitle: "Rename the tab \"\($name)\"", icon: {path: "icons/rename.png"}},
+          alt:  {valid: true, arg: "", variables: $v, subtitle: "Run a command beside \"\($name)\"", icon: {path: "icons/run.png"}},
+          ctrl: {valid: true, arg: "", variables: $v, subtitle: "Close the tab \"\($name)\"", icon: {path: "icons/close.png"}}
+        }}]
     | {items: .} | {{filter.jq}}'
   exit 0
 fi

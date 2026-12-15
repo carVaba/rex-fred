@@ -388,12 +388,15 @@ if [[ "$query" == *" › "* ]]; then
         elif $title != "" and ($title | test("^[^ ]+@[^ ]+:") | not) then $title
         elif ($p.program // "") != "" then ($p.program | split("/") | last | ltrimstr("-"))
         else "Tab \($i + 1)" end) as $name
-     | {session_id: $sid, session_name: $sn, host: $hk, host_name: $h, step: "session", window_id: $w.window_id} as $v
+     | {session_id: $sid, session_name: $sn, host: $hk, host_name: $h, step: "session", window_id: $w.window_id, tab_name: $name} as $v
      | {title: $name, match: $name, arg: $sid, variables: $v,
         subtitle: "Tab \($i + 1)\(if ($p.cwd // "") != "" then " · " + ($p.cwd | sub("^/(Users|home)/[^/]+"; "~")) else "" end)\(if $panes &gt; 1 then " · \($panes) panes" else "" end)\($st.text)",
         icon: {path: "icons/\(if $st.waiting &gt; 0 then "session-waiting" else "session" end).png"},
-        mods: {cmd: {valid: false, subtitle: "Open the tab first"}, alt: {valid: false, subtitle: "Open the tab first"},
-               ctrl: {valid: false, subtitle: "Open the tab first"}}}]
+        mods: {
+          cmd:  {valid: true, arg: "", variables: $v, subtitle: "Rename the tab \"\($name)\"", icon: {path: "icons/rename.png"}},
+          alt:  {valid: true, arg: "", variables: $v, subtitle: "Run a command beside \"\($name)\"", icon: {path: "icons/run.png"}},
+          ctrl: {valid: true, arg: "", variables: $v, subtitle: "Close the tab \"\($name)\"", icon: {path: "icons/close.png"}}
+        }}]
     | {items: .} | 
   ($q | ascii_downcase | split(" ") | map(select(. != ""))) as $terms
   | .items |= (if ($terms | length) == 0 then . else map(select(.valid == false or
@@ -452,7 +455,7 @@ session_items() {
 
     [.sessions[] | (.label // "unnamed") as $name | ($tabs[.session_id] // 0) as $n
      | .session_id as $id | ($states | map(select(.sid == $id)) | summary) as $st
-     | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session", window_id: ""} as $v | {
+     | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session", window_id: "", tab_name: ""} as $v | {
       title: $name, match: $name, arg: .session_id, variables: $v, waiting: ($st.waiting &gt; 0),
       # Tab types "NAME › ", which shows the tabs of the session.
       autocomplete: "\($name) › ",
@@ -630,12 +633,15 @@ if [[ "$query" == *" › "* ]]; then
         elif $title != "" and ($title | test("^[^ ]+@[^ ]+:") | not) then $title
         elif ($p.program // "") != "" then ($p.program | split("/") | last | ltrimstr("-"))
         else "Tab \($i + 1)" end) as $name
-     | {session_id: $sid, session_name: $sn, host: $hk, host_name: $h, step: "session", window_id: $w.window_id} as $v
+     | {session_id: $sid, session_name: $sn, host: $hk, host_name: $h, step: "session", window_id: $w.window_id, tab_name: $name} as $v
      | {title: $name, match: $name, arg: $sid, variables: $v,
         subtitle: "Tab \($i + 1)\(if ($p.cwd // "") != "" then " · " + ($p.cwd | sub("^/(Users|home)/[^/]+"; "~")) else "" end)\(if $panes &gt; 1 then " · \($panes) panes" else "" end)\($st.text)",
         icon: {path: "icons/\(if $st.waiting &gt; 0 then "session-waiting" else "session" end).png"},
-        mods: {cmd: {valid: false, subtitle: "Open the tab first"}, alt: {valid: false, subtitle: "Open the tab first"},
-               ctrl: {valid: false, subtitle: "Open the tab first"}}}]
+        mods: {
+          cmd:  {valid: true, arg: "", variables: $v, subtitle: "Rename the tab \"\($name)\"", icon: {path: "icons/rename.png"}},
+          alt:  {valid: true, arg: "", variables: $v, subtitle: "Run a command beside \"\($name)\"", icon: {path: "icons/run.png"}},
+          ctrl: {valid: true, arg: "", variables: $v, subtitle: "Close the tab \"\($name)\"", icon: {path: "icons/close.png"}}
+        }}]
     | {items: .} | 
   ($q | ascii_downcase | split(" ") | map(select(. != ""))) as $terms
   | .items |= (if ($terms | length) == 0 then . else map(select(.valid == false or
@@ -694,7 +700,7 @@ session_items() {
 
     [.sessions[] | (.label // "unnamed") as $name | ($tabs[.session_id] // 0) as $n
      | .session_id as $id | ($states | map(select(.sid == $id)) | summary) as $st
-     | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session", window_id: ""} as $v | {
+     | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session", window_id: "", tab_name: ""} as $v | {
       title: $name, match: $name, arg: .session_id, variables: $v, waiting: ($st.waiting &gt; 0),
       # Tab types "NAME › ", which shows the tabs of the session.
       autocomplete: "\($name) › ",
@@ -832,10 +838,11 @@ show_session "$1"
 setopt extended_glob
 
 name="${${1##[[:space:]]#}%%[[:space:]]#}"
+target="${tab_name:-$session_name}"
 if [[ -z "$name" ]]; then
-  jq -n --arg o "$session_name" '{items: [{title: "Rename \"\($o)\"", subtitle: "Type the new name", valid: false, icon: {path: "icons/rename.png"}}]}'
+  jq -n --arg o "$target" '{items: [{title: "Rename \"\($o)\"", subtitle: "Type the new name", valid: false, icon: {path: "icons/rename.png"}}]}'
 else
-  jq -n --arg o "$session_name" --arg n "$name" '{items: [{title: "Rename to \"\($n)\"", subtitle: "Now \"\($o)\"", arg: $n, icon: {path: "icons/rename.png"}}]}'
+  jq -n --arg o "$target" --arg n "$name" '{items: [{title: "Rename to \"\($n)\"", subtitle: "Now \"\($o)\"", arg: $n, icon: {path: "icons/rename.png"}}]}'
 fi
 </string>
 				<key>scriptargtype</key>
@@ -902,6 +909,12 @@ show_session() {
   out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" "${tab[@]}" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
 }
 
+if [[ -n "${window_id:-}" ]]; then
+  body="$(jq -nc --arg s "$session_id" --arg w "$window_id" --arg l "$1" '{session_id: $s, window_id: $w, label: $l}')"
+  out="$(rex "${srv[@]}" api call session.set_window_label "$body" 2&gt;&amp;1)" || { notify "Cannot rename the tab: $out"; exit 1; }
+  notify "Renamed the tab \"$tab_name\" to \"$1\" in \"$session_name\"."
+  exit 0
+fi
 out="$(rex "${srv[@]}" session rename "$session_id" "$1" 2&gt;&amp;1)" || { notify "Cannot rename the session: $out"; exit 1; }
 rm -f "$cache_file"
 notify "Renamed \"$session_name\" to \"$1\" on $host_name."
@@ -953,9 +966,10 @@ setopt extended_glob
 
 cmd="${${1##[[:space:]]#}%%[[:space:]]#}"
 default="claude --name \"$session_name\""
-jq -n --arg c "$cmd" --arg s "$session_name" --arg d "$default" '
-  ([if $c != "" then {title: $c, subtitle: "Run in a new tab of \"\($s)\"", arg: $c, icon: {path: "icons/run.png"}} else empty end]
-   + [{title: $d, subtitle: "Start Claude in a new tab of \"\($s)\"", arg: $d, icon: {path: "icons/claude.png"}}])
+if [[ -n "${tab_name:-}" ]]; then where="in a new pane of \"$tab_name\""; else where="in a new tab of \"$session_name\""; fi
+jq -n --arg c "$cmd" --arg w "$where" --arg d "$default" '
+  ([if $c != "" then {title: $c, subtitle: "Run \($w)", arg: $c, icon: {path: "icons/run.png"}} else empty end]
+   + [{title: $d, subtitle: "Start Claude \($w)", arg: $d, icon: {path: "icons/claude.png"}}])
   | {items: .}'
 </string>
 				<key>scriptargtype</key>
@@ -1024,7 +1038,10 @@ show_session() {
 
 cmd="${${1##[[:space:]]#}%%[[:space:]]#}"
 [[ -z "$cmd" ]] &amp;&amp; { notify "Type a command to run."; exit 1; }
-out="$(rex "${srv[@]}" run -s "$session_id" --interactive --keep-open --label "${cmd%% *}" -- /bin/zsh -c "$cmd" 2&gt;&amp;1)" \
+# On a tab: a new pane beside the tab's current pane. On a session: a new tab.
+place=()
+[[ -n "${window_id:-}" ]] &amp;&amp; place=(-w "$window_id" --split right)
+out="$(rex "${srv[@]}" run -s "$session_id" "${place[@]}" --interactive --keep-open --label "${cmd%% *}" -- /bin/zsh -c "$cmd" 2&gt;&amp;1)" \
   || { notify "Cannot run the command: $out"; exit 1; }
 rm -f "$cache_file"
 show_session "$session_id"
@@ -1074,9 +1091,10 @@ show_session "$session_id"
 				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
 setopt extended_glob
 
-jq -n --arg s "$session_name" --arg h "$host_name" '{items: [
-  {title: "Keep \"\($s)\"", subtitle: "Do not close the session", arg: "no", icon: {path: "icons/keep.png"}},
-  {title: "Close \"\($s)\"", subtitle: "Stops every program in it on \($h)", arg: "yes", icon: {path: "icons/close.png"}}]}'
+if [[ -n "${tab_name:-}" ]]; then what="tab"; target="$tab_name"; else what="session"; target="$session_name"; fi
+jq -n --arg s "$target" --arg h "$host_name" --arg w "$what" '{items: [
+  {title: "Keep \"\($s)\"", subtitle: "Do not close the \($w)", arg: "no", icon: {path: "icons/keep.png"}},
+  {title: "Close \"\($s)\"", subtitle: "Stops every program in this \($w) on \($h)", arg: "yes", icon: {path: "icons/close.png"}}]}'
 </string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
@@ -1143,6 +1161,13 @@ show_session() {
 }
 
 [[ "$1" == yes ]] || exit 0
+if [[ -n "${window_id:-}" ]]; then
+  out="$(rex "${srv[@]}" api call session.close_window "{\"session_id\":\"$session_id\",\"window_id\":\"$window_id\"}" 2&gt;&amp;1)" \
+    || { notify "Cannot close the tab: $out"; exit 1; }
+  rm -f "$cache_file"
+  notify "Closed the tab \"$tab_name\" in \"$session_name\"."
+  exit 0
+fi
 out="$(rex "${srv[@]}" kill "$session_id" 2&gt;&amp;1)" || { notify "Cannot close the session: $out"; exit 1; }
 rm -f "$cache_file"
 notify "Closed \"$session_name\" on $host_name."
@@ -1448,6 +1473,7 @@ Search your Rex sessions via the `rxl` keyword.
 * &lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Run a command in a new tab of the session, such as Claude.
 * &lt;kbd&gt;⌃&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; Close the session. Rex Fred asks first.
 * &lt;kbd&gt;⇥&lt;/kbd&gt; Show the tabs of the session. &lt;kbd&gt;↩&lt;/kbd&gt; on a tab opens Rex on that tab.
+  On a tab, &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; renames it, &lt;kbd&gt;⌥&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; runs a command in a new pane beside it, and &lt;kbd&gt;⌃&lt;/kbd&gt;&lt;kbd&gt;↩&lt;/kbd&gt; closes it.
 
 Each session also shows what its programs report, such as “Claude needs permission”. Sessions that wait for you come first, with an orange icon.
 
