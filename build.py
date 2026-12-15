@@ -303,13 +303,32 @@ d['userconfigurationconfig'] = [
         ('new_keyword', 'New Session Keyword', 'rxn', 'Choose a host, then name a new session')]]
 d['version'] = VERSION
 d['webaddress'] = 'https://github.com/carVaba/rex-fred'
-d['readme'] = '''Rex Fred opens and manages Rex sessions on This Mac and on your remote hosts.
+d['readme'] = '''Open, create, rename, and close **Rex** sessions from Alfred. On this Mac and on your other Macs.
 
-rxl: open a session. With remote hosts, choose the host first.
-rxn: type a name to create a session. With remote hosts, choose the host first.
+## Open a session: `rxl`
 
-On a session:
-↩ Open    ⌘↩ Rename    ⌥↩ Run a command in a new tab    ⌃↩ Close (asks first)
-On a new session name: ⌘↩ creates it and starts Claude.'''
+Type `rxl`, then a few letters of the session name.
+
+- **↩** Open the session in Rex
+- **⌘↩** Rename it
+- **⌥↩** Run a command in a new tab, for example Claude
+- **⌃↩** Close it (Rex Fred asks first)
+
+## Create a session: `rxn`
+
+Type `rxn`, then the name of the new session.
+
+- **↩** Create it and open it
+- **⌘↩** Create it and start Claude in it
+
+## Remote hosts
+
+With remote hosts in Rex, you choose the host first. Each host shows the logo of its system: macOS, Linux, or Windows.
+
+## Settings
+
+Change the keywords with the **Configure Workflow** button.
+
+[Help and source code on GitHub](https://github.com/carVaba/rex-fred)'''
 plistlib.dump(d, open(path, 'wb'))
 print(f'{len(objects)} objects, {sum(len(v) for v in connections.values())} connections')
