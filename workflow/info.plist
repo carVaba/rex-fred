@@ -1,0 +1,1290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.alfbaro.rex-fred</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>08BB6357-6302-5666-8344-1293C339772B</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>6620E022-8953-5DA1-8564-E0D8F7590148</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>sourceoutputuid</key>
+				<string>BC6BB4E2-2DD7-5ABC-A700-F4390ABD99E4</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>A9B3DD48-6ED9-567B-A76A-12CBE77092E4</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>0F85FB1C-51A2-5912-8BB5-749C963DB7AE</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>C4354B4E-EA20-5BF3-AC94-5CE3C89A9C07</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>295C3E1B-75B4-524A-8EC2-55957708FAD2</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>0F85FB1C-51A2-5912-8BB5-749C963DB7AE</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>4FE39732-3A85-5A30-858F-8FDE6CFCF3FA</string>
+				<key>modifiers</key>
+				<integer>524288</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>70B06953-E13E-5E54-88D0-DF3C28FD2369</string>
+				<key>modifiers</key>
+				<integer>262144</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>B9FD2261-0AEA-5867-8165-B0DA1BCD6488</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>4FE39732-3A85-5A30-858F-8FDE6CFCF3FA</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>F04657A8-159A-58C1-9D51-7F7840EE574C</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>70B06953-E13E-5E54-88D0-DF3C28FD2369</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>0E4E7763-C077-5B71-A3DB-A06E8E18D1C6</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A9B3DD48-6ED9-567B-A76A-12CBE77092E4</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>6620E022-8953-5DA1-8564-E0D8F7590148</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>6620E022-8953-5DA1-8564-E0D8F7590148</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>B9FD2261-0AEA-5867-8165-B0DA1BCD6488</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>956B42FD-7CA5-5945-A491-E71438C57FB3</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>sourceoutputuid</key>
+				<string>49A99B17-1F7A-54E9-9D75-82B567AD95AF</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>F296D72C-8D73-59EA-B131-5AB2AB30CC69</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>DC8D7BD2-9FB2-53D7-B025-8A6AA5852952</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>08BB6357-6302-5666-8344-1293C339772B</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>6620E022-8953-5DA1-8564-E0D8F7590148</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>F296D72C-8D73-59EA-B131-5AB2AB30CC69</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>0F85FB1C-51A2-5912-8BB5-749C963DB7AE</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>4FE39732-3A85-5A30-858F-8FDE6CFCF3FA</string>
+				<key>modifiers</key>
+				<integer>524288</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>70B06953-E13E-5E54-88D0-DF3C28FD2369</string>
+				<key>modifiers</key>
+				<integer>262144</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>956B42FD-7CA5-5945-A491-E71438C57FB3</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Carlos Alfredo Baez Rojas</string>
+	<key>description</key>
+	<string>Helper for Rex</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Rex Fred</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<true/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>2</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>{var:list_keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Collecting sessions…</string>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+# With remote hosts, show the host rows. With only This Mac, skip the host step and continue below.
+remotes=(${(f)"$(rex hosts --json 2&gt;/dev/null | jq -r '.hosts[].host.label')"})
+if (( ${#remotes} &gt; 0 )); then
+  # Empty arg: the next step reads the host from variables, and its search field must start empty.
+  print -l -- local "${remotes[@]}" | jq -R . | jq -s --arg sub "Sessions on" '
+    def item($key; $name; $icon):
+      {title: $name, arg: "", match: "\($name) \($key)", subtitle: "\($sub) \($name)",
+       icon: {path: "icons/\($icon).png"},
+       variables: {host: $key, host_name: $name, step: "host"},
+       mods: {cmd: {valid: false}, alt: {valid: false}, ctrl: {valid: false}}};
+    {items: [.[] | if . == "local" then item("local"; "This Mac"; "this-mac") else item(.; .; "remote-host") end]}'
+  exit 0
+fi
+host=local
+host_name="This Mac"
+export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+srv=()
+[[ "${host:-local}" != local ]] &amp;&amp; srv=(-S "$host")
+cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"
+cache_file="$cache_dir/sessions-${host:-local}.json"
+
+# Cache per host, so the list opens at once when you come back to it. Remote hosts go over ssh.
+ttl=5; [[ "$host" != local ]] &amp;&amp; ttl=10
+if [[ -f "$cache_file" ]] &amp;&amp; (( $(date +%s) - $(stat -f %m "$cache_file") &lt; ttl )); then
+  cat "$cache_file"; exit 0
+fi
+
+warn() {
+  jq -n --arg t "$1" --arg s "$2" '{items: [{title: $t, subtitle: $s, valid: false, icon: {path: "icons/warning.png"}}]}'
+  exit 0
+}
+
+json="$(rex "${srv[@]}" ls --json 2&gt;&amp;1)" || warn "Cannot Reach $host_name" "Check that $host_name is on and Rex runs there"
+
+# Count the tabs of each session in parallel: one inspect call per session.
+work="$(mktemp -d)"
+for sid in $(print -r -- "$json" | jq -r '.sessions[].session_id'); do
+  ( rex "${srv[@]}" session inspect "$sid" --json 2&gt;/dev/null | jq '.windows | length' &gt; "$work/${sid#session:}" ) &amp;
+done
+wait
+tabs="$(for f in "$work"/*(N); do printf '{"%s":%s}\n' "session:${f:t}" "$(&lt;"$f")"; done | jq -s 'add // {}')"
+rm -rf "$work"
+
+out="$(print -r -- "$json" | jq --arg h "$host_name" --arg hk "$host" --argjson tabs "$tabs" '
+  [.sessions[] | (.label // "unnamed") as $name | ($tabs[.session_id] // 0) as $n
+   | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session"} as $v | {
+    title: $name, match: $name, arg: .session_id, variables: $v,
+    subtitle: "\($h) · \($n) \(if $n == 1 then "tab" else "tabs" end)",
+    icon: {path: "icons/session.png"},
+    mods: {
+      cmd:  {valid: true, arg: "", variables: $v, subtitle: "Rename \"\($name)\"", icon: {path: "icons/rename.png"}},
+      alt:  {valid: true, arg: "", variables: $v, subtitle: "Run a command in \"\($name)\"", icon: {path: "icons/run.png"}},
+      ctrl: {valid: true, arg: "", variables: $v, subtitle: "Close \"\($name)\"", icon: {path: "icons/close.png"}}
+    }}]
+  | sort_by(.title | ascii_downcase)
+  | {items: (if length == 0
+      then [{title: "No Sessions on \($h)", subtitle: "Use rxn to create one", valid: false, icon: {path: "icons/session.png"}}]
+      else . end)}')"
+mkdir -p "$cache_dir" &amp;&amp; print -r -- "$out" &gt; "$cache_file"
+print -r -- "$out"
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Sessions on your hosts</string>
+				<key>title</key>
+				<string>Open Rex Session</string>
+				<key>type</key>
+				<integer>11</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>295C3E1B-75B4-524A-8EC2-55957708FAD2</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>conditions</key>
+				<array>
+					<dict>
+						<key>inputstring</key>
+						<string>{var:step}</string>
+						<key>matchcasesensitive</key>
+						<false/>
+						<key>matchmode</key>
+						<integer>0</integer>
+						<key>matchstring</key>
+						<string>session</string>
+						<key>outputlabel</key>
+						<string>session</string>
+						<key>uid</key>
+						<string>49A99B17-1F7A-54E9-9D75-82B567AD95AF</string>
+					</dict>
+				</array>
+				<key>elselabel</key>
+				<string>host chosen</string>
+				<key>hideelse</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.conditional</string>
+			<key>uid</key>
+			<string>B9FD2261-0AEA-5867-8165-B0DA1BCD6488</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<true/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>2</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string></string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Collecting sessions…</string>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+srv=()
+[[ "${host:-local}" != local ]] &amp;&amp; srv=(-S "$host")
+cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"
+cache_file="$cache_dir/sessions-${host:-local}.json"
+
+# Cache per host, so the list opens at once when you come back to it. Remote hosts go over ssh.
+ttl=5; [[ "$host" != local ]] &amp;&amp; ttl=10
+if [[ -f "$cache_file" ]] &amp;&amp; (( $(date +%s) - $(stat -f %m "$cache_file") &lt; ttl )); then
+  cat "$cache_file"; exit 0
+fi
+
+warn() {
+  jq -n --arg t "$1" --arg s "$2" '{items: [{title: $t, subtitle: $s, valid: false, icon: {path: "icons/warning.png"}}]}'
+  exit 0
+}
+
+json="$(rex "${srv[@]}" ls --json 2&gt;&amp;1)" || warn "Cannot Reach $host_name" "Check that $host_name is on and Rex runs there"
+
+# Count the tabs of each session in parallel: one inspect call per session.
+work="$(mktemp -d)"
+for sid in $(print -r -- "$json" | jq -r '.sessions[].session_id'); do
+  ( rex "${srv[@]}" session inspect "$sid" --json 2&gt;/dev/null | jq '.windows | length' &gt; "$work/${sid#session:}" ) &amp;
+done
+wait
+tabs="$(for f in "$work"/*(N); do printf '{"%s":%s}\n' "session:${f:t}" "$(&lt;"$f")"; done | jq -s 'add // {}')"
+rm -rf "$work"
+
+out="$(print -r -- "$json" | jq --arg h "$host_name" --arg hk "$host" --argjson tabs "$tabs" '
+  [.sessions[] | (.label // "unnamed") as $name | ($tabs[.session_id] // 0) as $n
+   | {session_id: .session_id, session_name: $name, host: $hk, host_name: $h, step: "session"} as $v | {
+    title: $name, match: $name, arg: .session_id, variables: $v,
+    subtitle: "\($h) · \($n) \(if $n == 1 then "tab" else "tabs" end)",
+    icon: {path: "icons/session.png"},
+    mods: {
+      cmd:  {valid: true, arg: "", variables: $v, subtitle: "Rename \"\($name)\"", icon: {path: "icons/rename.png"}},
+      alt:  {valid: true, arg: "", variables: $v, subtitle: "Run a command in \"\($name)\"", icon: {path: "icons/run.png"}},
+      ctrl: {valid: true, arg: "", variables: $v, subtitle: "Close \"\($name)\"", icon: {path: "icons/close.png"}}
+    }}]
+  | sort_by(.title | ascii_downcase)
+  | {items: (if length == 0
+      then [{title: "No Sessions on \($h)", subtitle: "Use rxn to create one", valid: false, icon: {path: "icons/session.png"}}]
+      else . end)}')"
+mkdir -p "$cache_dir" &amp;&amp; print -r -- "$out" &gt; "$cache_file"
+print -r -- "$out"
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Sessions on the host</string>
+				<key>title</key>
+				<string>Choose a Session</string>
+				<key>type</key>
+				<integer>11</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>F296D72C-8D73-59EA-B131-5AB2AB30CC69</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+srv=()
+[[ "${host:-local}" != local ]] &amp;&amp; srv=(-S "$host")
+cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"
+cache_file="$cache_dir/sessions-${host:-local}.json"
+
+notify() {
+  osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Rex Fred"' -e 'end run' "$1"
+}
+
+show_session() {
+  local me clients client_id out i
+  # Open Rex first: when it was closed, its client needs a moment to connect to the host.
+  open -a Rex
+  me="$(scutil --get ComputerName)"
+  for i in {1..10}; do
+    clients="$(rex "${srv[@]}" client ls --json 2&gt;/dev/null)"
+    client_id="$(print -r -- "$clients" | jq -r --arg me "$me" \
+      '[.clients[] | select(.info.kind == "app" and .info.label == $me)] | last | .client_id // empty')"
+    # Fallback for a renamed Mac: use the Rex app when it is the only one connected.
+    [[ -z "$client_id" ]] &amp;&amp; client_id="$(print -r -- "$clients" | jq -r \
+      '[.clients[] | select(.info.kind == "app")] | if length == 1 then .[0].client_id else empty end')"
+    [[ -n "$client_id" ]] &amp;&amp; break
+    sleep 0.3
+  done
+  [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+}
+
+show_session "$1"
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>11</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>956B42FD-7CA5-5945-A491-E71438C57FB3</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>2</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string></string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading…</string>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+name="${${1##[[:space:]]#}%%[[:space:]]#}"
+if [[ -z "$name" ]]; then
+  jq -n --arg o "$session_name" '{items: [{title: "Rename \"\($o)\"", subtitle: "Type the new name", valid: false, icon: {path: "icons/rename.png"}}]}'
+else
+  jq -n --arg o "$session_name" --arg n "$name" '{items: [{title: "Rename to \"\($n)\"", subtitle: "Now \"\($o)\"", arg: $n, icon: {path: "icons/rename.png"}}]}'
+fi
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Type the new name</string>
+				<key>title</key>
+				<string>Rename the Session</string>
+				<key>type</key>
+				<integer>11</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>0F85FB1C-51A2-5912-8BB5-749C963DB7AE</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+srv=()
+[[ "${host:-local}" != local ]] &amp;&amp; srv=(-S "$host")
+cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"
+cache_file="$cache_dir/sessions-${host:-local}.json"
+
+notify() {
+  osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Rex Fred"' -e 'end run' "$1"
+}
+
+show_session() {
+  local me clients client_id out i
+  # Open Rex first: when it was closed, its client needs a moment to connect to the host.
+  open -a Rex
+  me="$(scutil --get ComputerName)"
+  for i in {1..10}; do
+    clients="$(rex "${srv[@]}" client ls --json 2&gt;/dev/null)"
+    client_id="$(print -r -- "$clients" | jq -r --arg me "$me" \
+      '[.clients[] | select(.info.kind == "app" and .info.label == $me)] | last | .client_id // empty')"
+    # Fallback for a renamed Mac: use the Rex app when it is the only one connected.
+    [[ -z "$client_id" ]] &amp;&amp; client_id="$(print -r -- "$clients" | jq -r \
+      '[.clients[] | select(.info.kind == "app")] | if length == 1 then .[0].client_id else empty end')"
+    [[ -n "$client_id" ]] &amp;&amp; break
+    sleep 0.3
+  done
+  [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+}
+
+out="$(rex "${srv[@]}" session rename "$session_id" "$1" 2&gt;&amp;1)" || { notify "Cannot rename the session: $out"; exit 1; }
+rm -f "$cache_file"
+notify "Renamed \"$session_name\" to \"$1\" on $host_name."
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>11</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>C4354B4E-EA20-5BF3-AC94-5CE3C89A9C07</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>2</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string></string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading…</string>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+cmd="${${1##[[:space:]]#}%%[[:space:]]#}"
+default="claude --name \"$session_name\""
+jq -n --arg c "$cmd" --arg s "$session_name" --arg d "$default" '
+  ([if $c != "" then {title: $c, subtitle: "Run in a new tab of \"\($s)\"", arg: $c, icon: {path: "icons/run.png"}} else empty end]
+   + [{title: $d, subtitle: "Start Claude in a new tab of \"\($s)\"", arg: $d, icon: {path: "icons/claude.png"}}])
+  | {items: .}'
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Runs in a new tab</string>
+				<key>title</key>
+				<string>Run a Command</string>
+				<key>type</key>
+				<integer>11</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>4FE39732-3A85-5A30-858F-8FDE6CFCF3FA</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+srv=()
+[[ "${host:-local}" != local ]] &amp;&amp; srv=(-S "$host")
+cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"
+cache_file="$cache_dir/sessions-${host:-local}.json"
+
+notify() {
+  osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Rex Fred"' -e 'end run' "$1"
+}
+
+show_session() {
+  local me clients client_id out i
+  # Open Rex first: when it was closed, its client needs a moment to connect to the host.
+  open -a Rex
+  me="$(scutil --get ComputerName)"
+  for i in {1..10}; do
+    clients="$(rex "${srv[@]}" client ls --json 2&gt;/dev/null)"
+    client_id="$(print -r -- "$clients" | jq -r --arg me "$me" \
+      '[.clients[] | select(.info.kind == "app" and .info.label == $me)] | last | .client_id // empty')"
+    # Fallback for a renamed Mac: use the Rex app when it is the only one connected.
+    [[ -z "$client_id" ]] &amp;&amp; client_id="$(print -r -- "$clients" | jq -r \
+      '[.clients[] | select(.info.kind == "app")] | if length == 1 then .[0].client_id else empty end')"
+    [[ -n "$client_id" ]] &amp;&amp; break
+    sleep 0.3
+  done
+  [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+}
+
+cmd="${${1##[[:space:]]#}%%[[:space:]]#}"
+[[ -z "$cmd" ]] &amp;&amp; { notify "Type a command to run."; exit 1; }
+out="$(rex "${srv[@]}" run -s "$session_id" --interactive --keep-open --label "${cmd%% *}" -- /bin/zsh -c "$cmd" 2&gt;&amp;1)" \
+  || { notify "Cannot run the command: $out"; exit 1; }
+rm -f "$cache_file"
+show_session "$session_id"
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>11</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>F04657A8-159A-58C1-9D51-7F7840EE574C</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>2</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string></string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading…</string>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+jq -n --arg s "$session_name" --arg h "$host_name" '{items: [
+  {title: "Keep \"\($s)\"", subtitle: "Do not close the session", arg: "no", icon: {path: "icons/keep.png"}},
+  {title: "Close \"\($s)\"", subtitle: "Stops every program in it on \($h)", arg: "yes", icon: {path: "icons/close.png"}}]}'
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Stops every program in it</string>
+				<key>title</key>
+				<string>Close This Session?</string>
+				<key>type</key>
+				<integer>11</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>70B06953-E13E-5E54-88D0-DF3C28FD2369</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+srv=()
+[[ "${host:-local}" != local ]] &amp;&amp; srv=(-S "$host")
+cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"
+cache_file="$cache_dir/sessions-${host:-local}.json"
+
+notify() {
+  osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Rex Fred"' -e 'end run' "$1"
+}
+
+show_session() {
+  local me clients client_id out i
+  # Open Rex first: when it was closed, its client needs a moment to connect to the host.
+  open -a Rex
+  me="$(scutil --get ComputerName)"
+  for i in {1..10}; do
+    clients="$(rex "${srv[@]}" client ls --json 2&gt;/dev/null)"
+    client_id="$(print -r -- "$clients" | jq -r --arg me "$me" \
+      '[.clients[] | select(.info.kind == "app" and .info.label == $me)] | last | .client_id // empty')"
+    # Fallback for a renamed Mac: use the Rex app when it is the only one connected.
+    [[ -z "$client_id" ]] &amp;&amp; client_id="$(print -r -- "$clients" | jq -r \
+      '[.clients[] | select(.info.kind == "app")] | if length == 1 then .[0].client_id else empty end')"
+    [[ -n "$client_id" ]] &amp;&amp; break
+    sleep 0.3
+  done
+  [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+}
+
+[[ "$1" == yes ]] || exit 0
+out="$(rex "${srv[@]}" kill "$session_id" 2&gt;&amp;1)" || { notify "Cannot close the session: $out"; exit 1; }
+rm -f "$cache_file"
+notify "Closed \"$session_name\" on $host_name."
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>11</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>0E4E7763-C077-5B71-A3DB-A06E8E18D1C6</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>2</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>{var:new_keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading…</string>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+# With remote hosts, show the host rows. With only This Mac, skip the host step and continue below.
+remotes=(${(f)"$(rex hosts --json 2&gt;/dev/null | jq -r '.hosts[].host.label')"})
+if (( ${#remotes} &gt; 0 )); then
+  # Empty arg: the next step reads the host from variables, and its search field must start empty.
+  print -l -- local "${remotes[@]}" | jq -R . | jq -s --arg sub "New session on" '
+    def item($key; $name; $icon):
+      {title: $name, arg: "", match: "\($name) \($key)", subtitle: "\($sub) \($name)",
+       icon: {path: "icons/\($icon).png"},
+       variables: {host: $key, host_name: $name, step: "host"},
+       mods: {cmd: {valid: false}, alt: {valid: false}, ctrl: {valid: false}}};
+    {items: [.[] | if . == "local" then item("local"; "This Mac"; "this-mac") else item(.; .; "remote-host") end]}'
+  exit 0
+fi
+host=local
+host_name="This Mac"
+export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+name="${${1##[[:space:]]#}%%[[:space:]]#}"
+if [[ -z "$name" ]]; then
+  jq -n --arg h "$host_name" '{items: [{title: "Name the New Session", subtitle: "It opens on \($h)", valid: false, icon: {path: "icons/create.png"}}]}'
+else
+  jq -n --arg n "$name" --arg h "$host_name" --arg hk "$host" '{host: $hk, host_name: $h, step: "name"} as $v
+    | {items: [{title: "Create \"\($n)\"", subtitle: "On \($h)", arg: $n, variables: $v,
+    icon: {path: "icons/create.png"},
+    mods: {cmd: {valid: true, arg: $n, variables: ($v + {with_claude: "1"}), subtitle: "Create \"\($n)\" and start Claude", icon: {path: "icons/claude.png"}}}}]}'
+fi
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Create a session and open it</string>
+				<key>title</key>
+				<string>New Rex Session</string>
+				<key>type</key>
+				<integer>11</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>DC8D7BD2-9FB2-53D7-B025-8A6AA5852952</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>conditions</key>
+				<array>
+					<dict>
+						<key>inputstring</key>
+						<string>{var:step}</string>
+						<key>matchcasesensitive</key>
+						<false/>
+						<key>matchmode</key>
+						<integer>0</integer>
+						<key>matchstring</key>
+						<string>name</string>
+						<key>outputlabel</key>
+						<string>name</string>
+						<key>uid</key>
+						<string>BC6BB4E2-2DD7-5ABC-A700-F4390ABD99E4</string>
+					</dict>
+				</array>
+				<key>elselabel</key>
+				<string>host chosen</string>
+				<key>hideelse</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.conditional</string>
+			<key>uid</key>
+			<string>08BB6357-6302-5666-8344-1293C339772B</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>2</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string></string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Loading…</string>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+name="${${1##[[:space:]]#}%%[[:space:]]#}"
+if [[ -z "$name" ]]; then
+  jq -n --arg h "$host_name" '{items: [{title: "Name the New Session", subtitle: "It opens on \($h)", valid: false, icon: {path: "icons/create.png"}}]}'
+else
+  jq -n --arg n "$name" --arg h "$host_name" --arg hk "$host" '{host: $hk, host_name: $h, step: "name"} as $v
+    | {items: [{title: "Create \"\($n)\"", subtitle: "On \($h)", arg: $n, variables: $v,
+    icon: {path: "icons/create.png"},
+    mods: {cmd: {valid: true, arg: $n, variables: ($v + {with_claude: "1"}), subtitle: "Create \"\($n)\" and start Claude", icon: {path: "icons/claude.png"}}}}]}'
+fi
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>skipuniversalaction</key>
+				<true/>
+				<key>subtext</key>
+				<string>Name of the new session</string>
+				<key>title</key>
+				<string>Name the Session</string>
+				<key>type</key>
+				<integer>11</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>A9B3DD48-6ED9-567B-A76A-12CBE77092E4</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>export PATH="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin"
+setopt extended_glob
+
+srv=()
+[[ "${host:-local}" != local ]] &amp;&amp; srv=(-S "$host")
+cache_dir="${alfred_workflow_cache:-${TMPDIR:-/tmp}/rexfred}"
+cache_file="$cache_dir/sessions-${host:-local}.json"
+
+notify() {
+  osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "Rex Fred"' -e 'end run' "$1"
+}
+
+show_session() {
+  local me clients client_id out i
+  # Open Rex first: when it was closed, its client needs a moment to connect to the host.
+  open -a Rex
+  me="$(scutil --get ComputerName)"
+  for i in {1..10}; do
+    clients="$(rex "${srv[@]}" client ls --json 2&gt;/dev/null)"
+    client_id="$(print -r -- "$clients" | jq -r --arg me "$me" \
+      '[.clients[] | select(.info.kind == "app" and .info.label == $me)] | last | .client_id // empty')"
+    # Fallback for a renamed Mac: use the Rex app when it is the only one connected.
+    [[ -z "$client_id" ]] &amp;&amp; client_id="$(print -r -- "$clients" | jq -r \
+      '[.clients[] | select(.info.kind == "app")] | if length == 1 then .[0].client_id else empty end')"
+    [[ -n "$client_id" ]] &amp;&amp; break
+    sleep 0.3
+  done
+  [[ -z "$client_id" ]] &amp;&amp; { notify "Rex on \"$me\" is not connected to $host_name."; exit 1; }
+  out="$(rex "${srv[@]}" -C "$client_id" do session.select session_id="$1" 2&gt;&amp;1)" || { notify "Cannot open the session: $out"; exit 1; }
+}
+
+command=()
+[[ "${with_claude:-}" == 1 ]] &amp;&amp; command=(--interactive --keep-open -- claude --name "$1")
+out="$(rex "${srv[@]}" new "$1" --json "${command[@]}" 2&gt;&amp;1)" || { notify "Cannot create the session: $out"; exit 1; }
+rm -f "$cache_file"
+show_session "$(print -r -- "$out" | jq -r '.session_id')"
+</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>11</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>6620E022-8953-5DA1-8564-E0D8F7590148</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>Rex Fred opens and manages Rex sessions on This Mac and on your remote hosts.
+
+rxl: open a session. With remote hosts, choose the host first.
+rxn: type a name to create a session. With remote hosts, choose the host first.
+
+On a session:
+↩ Open    ⌘↩ Rename    ⌥↩ Run a command in a new tab    ⌃↩ Close (asks first)
+On a new session name: ⌘↩ creates it and starts Claude.</string>
+	<key>uidata</key>
+	<dict>
+		<key>08BB6357-6302-5666-8344-1293C339772B</key>
+		<dict>
+			<key>xpos</key>
+			<real>240.0</real>
+			<key>ypos</key>
+			<real>610.0</real>
+		</dict>
+		<key>0E4E7763-C077-5B71-A3DB-A06E8E18D1C6</key>
+		<dict>
+			<key>xpos</key>
+			<real>840.0</real>
+			<key>ypos</key>
+			<real>420.0</real>
+		</dict>
+		<key>0F85FB1C-51A2-5912-8BB5-749C963DB7AE</key>
+		<dict>
+			<key>xpos</key>
+			<real>640.0</real>
+			<key>ypos</key>
+			<real>180.0</real>
+		</dict>
+		<key>295C3E1B-75B4-524A-8EC2-55957708FAD2</key>
+		<dict>
+			<key>xpos</key>
+			<real>40.0</real>
+			<key>ypos</key>
+			<real>150.0</real>
+		</dict>
+		<key>4FE39732-3A85-5A30-858F-8FDE6CFCF3FA</key>
+		<dict>
+			<key>xpos</key>
+			<real>640.0</real>
+			<key>ypos</key>
+			<real>300.0</real>
+		</dict>
+		<key>6620E022-8953-5DA1-8564-E0D8F7590148</key>
+		<dict>
+			<key>xpos</key>
+			<real>640.0</real>
+			<key>ypos</key>
+			<real>580.0</real>
+		</dict>
+		<key>70B06953-E13E-5E54-88D0-DF3C28FD2369</key>
+		<dict>
+			<key>xpos</key>
+			<real>640.0</real>
+			<key>ypos</key>
+			<real>420.0</real>
+		</dict>
+		<key>956B42FD-7CA5-5945-A491-E71438C57FB3</key>
+		<dict>
+			<key>xpos</key>
+			<real>640.0</real>
+			<key>ypos</key>
+			<real>60.0</real>
+		</dict>
+		<key>A9B3DD48-6ED9-567B-A76A-12CBE77092E4</key>
+		<dict>
+			<key>xpos</key>
+			<real>420.0</real>
+			<key>ypos</key>
+			<real>700.0</real>
+		</dict>
+		<key>B9FD2261-0AEA-5867-8165-B0DA1BCD6488</key>
+		<dict>
+			<key>xpos</key>
+			<real>240.0</real>
+			<key>ypos</key>
+			<real>180.0</real>
+		</dict>
+		<key>C4354B4E-EA20-5BF3-AC94-5CE3C89A9C07</key>
+		<dict>
+			<key>xpos</key>
+			<real>840.0</real>
+			<key>ypos</key>
+			<real>180.0</real>
+		</dict>
+		<key>DC8D7BD2-9FB2-53D7-B025-8A6AA5852952</key>
+		<dict>
+			<key>xpos</key>
+			<real>40.0</real>
+			<key>ypos</key>
+			<real>580.0</real>
+		</dict>
+		<key>F04657A8-159A-58C1-9D51-7F7840EE574C</key>
+		<dict>
+			<key>xpos</key>
+			<real>840.0</real>
+			<key>ypos</key>
+			<real>300.0</real>
+		</dict>
+		<key>F296D72C-8D73-59EA-B131-5AB2AB30CC69</key>
+		<dict>
+			<key>xpos</key>
+			<real>420.0</real>
+			<key>ypos</key>
+			<real>300.0</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>rxl</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Choose a host, then open a session</string>
+			<key>label</key>
+			<string>Open Session Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>list_keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>rxn</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<false/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Choose a host, then name a new session</string>
+			<key>label</key>
+			<string>New Session Keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>new_keyword</string>
+		</dict>
+	</array>
+	<key>webaddress</key>
+	<string></string>
+</dict>
+</plist>
