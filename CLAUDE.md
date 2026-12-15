@@ -11,6 +11,7 @@ An Alfred 6 workflow that opens and manages Rex sessions on this Mac and on remo
 | `workflow/icon.png` | The workflow icon (512 px, transparent corners) |
 | `workflow/icons/*.png` | Row icons: SF Symbols rendered at 128 px |
 | `scripts/render-icons.swift` | Renders `workflow/icons/` again |
+| `scripts/package.sh` | Builds the release file. Set `VERSION` in `build.py` first |
 
 ## Commands
 
@@ -18,6 +19,7 @@ An Alfred 6 workflow that opens and manages Rex sessions on this Mac and on remo
 python3 build.py                                  # regenerate workflow/info.plist
 plutil -lint workflow/info.plist                  # check the plist
 swift scripts/render-icons.swift workflow/icons   # regenerate the row icons
+scripts/package.sh                                # build dist/Rex-Fred.alfredworkflow for a release
 ```
 
 The live copy that Alfred runs is in
