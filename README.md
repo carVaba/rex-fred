@@ -24,6 +24,7 @@
 ## Features
 
 - Find any Rex session as you type, with its tab count.
+- See which sessions need you: “Claude needs permission”, “Claude is working”, or “Claude is done”. Sessions that wait for you come first.
 - Create a session and open it at once.
 - Start Claude, or any command, in a new tab of a session.
 - Rename and close sessions. Closing always asks first.
@@ -69,6 +70,7 @@ Each remote host shows the logo of its system: macOS, Linux, or Windows.
 | <img src="workflow/icons/os-macos.png" width="20"> <img src="workflow/icons/os-linux.png" width="20"> <img src="workflow/icons/os-windows.png" width="20"> | A remote host on macOS, Linux, or Windows |
 | <img src="workflow/icons/remote-host.png" width="20"> | A remote host with an unknown system |
 | <img src="workflow/icons/session.png" width="20"> | A session |
+| <img src="workflow/icons/session-waiting.png" width="20"> | A session that waits for you |
 | <img src="workflow/icons/claude.png" width="20"> | Start Claude |
 | <img src="workflow/icons/close.png" width="20"> | Close |
 

@@ -44,6 +44,9 @@ Alfred reloads the workflow by itself.
 - Remote host rows show the OS logo. The OS comes from the primary listener in `rex -S HOST api call server.status`,
   looked up once in the background and cached in `$alfred_workflow_cache/os-HOST`. Delete that file to look it up again.
   `rerun: 0.5` makes Alfred refresh the list while a lookup runs. This Mac keeps the laptop icon.
+- Session rows show the most urgent program status of their panes (`com.superlogical.terminal.program_status`,
+  one call per pane, in parallel). Programs report it with OSC 7501. Blocked sessions sort first, with the orange
+  `session-waiting` icon. In zsh, never name a variable `status`: it is read-only.
 - The keywords are workflow settings (`list_keyword`, `new_keyword`), with the defaults `rxl` and `rxn`.
 
 ## Rules

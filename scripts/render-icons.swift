@@ -1,7 +1,7 @@
 import AppKit
 // Renders the row icons as 128 px PNGs. Usage: swift scripts/render-icons.swift workflow/icons
 // SF Symbols for actions, and single-color logos for remote host systems (scripts/logos, Simple Icons, CC0).
-// Neutral gray reads on light and dark themes. Red marks the only destructive action.
+// Neutral gray reads on light and dark themes. Red marks the only destructive action, orange a session that waits.
 let out = CommandLine.arguments[1]
 let logos = URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().appendingPathComponent("logos").path
 let gray = NSColor(srgbRed: 0.56, green: 0.56, blue: 0.58, alpha: 1)
@@ -12,7 +12,7 @@ let icons: [(String, Source, NSColor, CGFloat)] = [
   ("this-mac", .symbol("laptopcomputer"), gray, 0.8), ("remote-host", .symbol("desktopcomputer"), gray, 0.8),
   ("os-macos", .symbol("apple.logo"), gray, 0.62), ("os-linux", .svg("linux"), gray, 0.62),
   ("os-windows", .svg("windows"), gray, 0.56),
-  ("session", .symbol("terminal"), gray, 0.8), ("create", .symbol("plus.circle"), gray, 0.8),
+  ("session", .symbol("terminal"), gray, 0.8), ("session-waiting", .symbol("terminal"), .systemOrange, 0.8), ("create", .symbol("plus.circle"), gray, 0.8),
   ("rename", .symbol("pencil"), gray, 0.8), ("run", .symbol("play.circle"), gray, 0.8),
   ("claude", .symbol("sparkles"), gray, 0.8), ("close", .symbol("trash"), .systemRed, 0.8),
   ("keep", .symbol("arrow.uturn.backward.circle"), gray, 0.8),
